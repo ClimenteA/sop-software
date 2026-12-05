@@ -12,12 +12,3 @@ sop.softgata.com {
 	file_server browse
 
 }
-
-
-admin.softgata.com {
-	
-	tls your-email-here@gmail.com
-
-	reverse_proxy /mongo-express* mongo-express:8081
-	redir / /mongo-express
-}

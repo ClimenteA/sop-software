@@ -47,6 +47,8 @@
     <button type="submit" x-bind:class="loading ? 'is-loading' : ''"
         class="button is-large is-responsive is-link mt-6">Update account</button>
 
+    <p x-cloak x-show="errorMessage" x-text="errorMessage" class="help is-danger mt-2"></p>
+
     <a class="mt-4 is-align-self-flex-end" href="/sop/contact">I want a different update</a>
 
 </form>

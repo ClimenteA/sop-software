@@ -4,19 +4,31 @@ A webapp/software for writing SOP's (Standard Operating Procedures) which are do
 [softgata.com](https://softgata.com/) (500$ year for the managed version - SaaS). You can host it without any restrictions on any VPS (AWS EC2, Droplets, etc).
 
 
+## Stack
+
+- **FastAPI** + Jinja templates + AlpineJS
+- **SQLite** through **SQLModel** (WAL mode, one transaction per request)
+- **SQLite FTS5** for full-text search (no external search dependency)
+- **uv** for dependency management
+- **Playwright** for end-to-end browser tests
+
+
 ## Quickstart
 
-The app is built in FastAPI, Jinja, AlpineJS with MongoDB as a database.
-
-- `virtualenv .venv`;
-- `source .venv/bin/activate`;
-- `pip install -r requirements.txt`;
-- `make up` - start app in docker container with hot reload (go to `sop.softgata.localhost` in browser to see the app);
+- `uv sync --all-groups` - create `.venv` and install dependencies;
+- `cp .env.example .env` and adjust the values;
+- `make dev` - start the app with hot reload on `http://localhost:3000`;
+- `make test` - run the API tests;
+- `make test-e2e` - install Chromium if needed and run the Playwright browser tests;
+- `make up` - start the app in Docker (go to `sop.softgata.localhost` in the browser);
 - `make down` - shutdown docker containers;
 - `make logs` - view logs of the webapp;
-- check `Makefile` for more shortcuts;
+- check `Makefile` for more shortcuts.
 
-On deploy make sure to update .env with strong passwords and update Caddyfile.
+The SQLite database and uploaded files live under `DATA_PATH` (`./data` by default,
+`/home/storage` in Docker). The database is created automatically on startup.
+
+On deploy make sure to update `.env` with a strong `SECRET` and update `Caddyfile.deploy`.
 
 
 ## How it works?
@@ -91,4 +103,3 @@ You will be able to remove users from your account Users tab.
 Users will be able to rate the SOPs. If on `My SOP's` tab you have SOPs with negative rating you will need to improve the SOP.  
 
 ![rate-sop](readmepics/rate-sop.png)
-

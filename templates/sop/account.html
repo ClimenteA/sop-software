@@ -49,7 +49,7 @@
 {% if user.role != "reader" %}
 
 <section id="tabs" x-data="{
-    activeTab: '{{activeTab}}',
+    activeTab: {{ activeTab | tojson }},
 }" class="pt-6">
 
     <div class="tabs is-boxed">
@@ -152,9 +152,9 @@
                     <td class="pt-3">{{ s.views }}</td>
                     <td class="pt-3">{{ s.topics | join(', ') }}</td>
                     <td class="pt-3">{{ s.rating }}</td>
-                    <td class="pt-3">{{ s.last_viewed_on[:10] if s.last_viewed_on else "" }}</td>
-                    <td class="pt-3">{{ s.last_update_on[:10] }}</td>
-                    <td class="pt-3">{{ s.created_on[:10] }}</td>
+                    <td class="pt-3">{{ s.last_viewed_on | date }}</td>
+                    <td class="pt-3">{{ s.last_update_on | date }}</td>
+                    <td class="pt-3">{{ s.created_on | date }}</td>
                 </tr>
                 {% endfor %}
 
@@ -209,9 +209,9 @@
                     <td class="pt-3">{{ s.views }}</td>
                     <td class="pt-3">{{ s.topics | join(', ') }}</td>
                     <td class="pt-3">{{ s.rating }}</td>
-                    <td class="pt-3">{{ s.last_viewed_on[:10] if s.last_viewed_on else "" }}</td>
-                    <td class="pt-3">{{ s.last_update_on[:10] }}</td>
-                    <td class="pt-3">{{ s.created_on[:10] }}</td>
+                    <td class="pt-3">{{ s.last_viewed_on | date }}</td>
+                    <td class="pt-3">{{ s.last_update_on | date }}</td>
+                    <td class="pt-3">{{ s.created_on | date }}</td>
                 </tr>
                 {% endfor %}
 
@@ -289,7 +289,7 @@
                     <td class="pt-3">{{ u.name }}</td>
                     <td class="pt-3">{{ u.email }}</td>
                     <td class="pt-3">{{ u.role | capitalize }}</td>
-                    <td class="pt-3">{{ u.created_on[:10] }}</td>
+                    <td class="pt-3">{{ u.created_on | date }}</td>
                     <td>
                         <div class="buttons" x-data="{confirmDelete: false}">
                             <a x-cloak x-show="!confirmDelete" x-on:click.prevent="confirmDelete = true;"
