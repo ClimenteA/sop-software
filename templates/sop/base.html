@@ -8,7 +8,7 @@
     <meta name="description"
         content="SOP - Standard operating procedure software. Share knowledge better in your team. Scale your team with knowledge.">
     <meta name="keywords" content="sop, knowledge base software, standard operating procedure">
-    <link rel='icon' type='image/png' href='/public/sfg/assets/favicon.ico'>
+    <link rel='icon' type='image/svg+xml' href='/public/avatar.svg'>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@
     <nav x-data="{showBurgerMenu: false}" class="navbar has-background-light" role="navigation"
         aria-label="main navigation">
         <div class="navbar-brand">
-            <a class="navbar-item is-size-5 has-text-weight-bold ml-3" href="/sop/procedures">
+            <a class="navbar-item is-size-5 has-text-weight-bold ml-3" href="/sop/sops">
                 <svg class="mr-2" fill="black" height="24" width="24" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M0,439.5h170.7V268.8H0V439.5z M42.7,311.5H128v85.3H42.7V311.5z M213.3,418.2H512v-42.7H213.3V418.2z M0,226.2h170.7V55.5 H0V226.2z M42.7,98.2H128v85.3H42.7V98.2z M213.3,76.8v42.7H512V76.8H213.3z M213.3,332.8H512v-42.7H213.3V332.8z M213.3,204.8H512 v-42.7H213.3V204.8z"></path> </g></svg>
                 SOP
             </a>
@@ -45,9 +45,11 @@
             <div class="navbar-end">
                 <div class="navbar-item">
                     <div class="buttons is-justify-content-end">
+                        {% if logged and logged.role in ["admin", "sme"] %}
                         <a href="/sop/add-sop" class="button is-primary">
                             <strong>ADD SOP</strong>
                         </a>
+                        {% endif %}
                         {% if logged %}
                         <a class="button is-link is-light" href="/sop/my-account">
                             My account

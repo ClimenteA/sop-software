@@ -2,13 +2,11 @@
 
 {% block main %}
 
-<div x-data="register_data(
-    {% if invite_token %}
-    '{{ invite_token }}',
-    '{{ company }}',
-    '{{ email }}'
-    {% endif %}
-)" class="mt-6">
+<div x-data='register_data(
+    {{ invite_token | tojson }},
+    {{ company | tojson }},
+    {{ email | tojson }}
+)' class="mt-6">
 
     <form id="register"
         class="small-form box p-6 is-flex is-flex-direction-column is-justify-content-center has-background-light"
@@ -99,6 +97,8 @@
         <button type="submit" x-bind:class="loading ? 'is-loading' : ''" class="button is-link  mt-4">
             Register
         </button>
+
+        <p x-cloak x-show="errorMessage" x-text="errorMessage" class="help is-danger mt-2"></p>
 
         <a class="mt-4 is-align-self-flex-end" href="/sop/login">I already have an account</a>
 

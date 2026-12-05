@@ -9,9 +9,3 @@ sop.softgata.localhost {
 	file_server browse
 
 }
-
-
-admin.softgata.localhost {
-	reverse_proxy /mongo-express* mongo-express:8081
-	redir / /mongo-express
-}
