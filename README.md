@@ -20,6 +20,7 @@ A webapp/software for writing SOP's (Standard Operating Procedures) which are do
 - `make dev` - start the app with hot reload on `http://localhost:3000`;
 - `make test` - run the API tests;
 - `make test-e2e` - install Chromium if needed and run the Playwright browser tests;
+- `CAPTURE_SCREENSHOTS=1 make test-e2e` - also refresh the screenshots in `readmepics/`;
 - `make up` - start the app in Docker (go to `sop.softgata.localhost` in the browser);
 - `make down` - shutdown docker containers;
 - `make logs` - view logs of the webapp;
@@ -31,75 +32,105 @@ The SQLite database and uploaded files live under `DATA_PATH` (`./data` by defau
 On deploy make sure to update `.env` with a strong `SECRET` and update `Caddyfile.deploy`.
 
 
-## How it works?
+## What the application can do
 
-Create an account:
+### A shared knowledge library
 
-![create-account](readmepics/create-account.png)
+- Every SOP has a title, purpose, application, topic tags and rich procedure steps.
+- Full-text search (SQLite FTS5) and filter by topic tags, with paginated results.
+- SOPs are **public** (readable without an account) or **private** to the company workspace.
+- Each company has its own isolated workspace (multi-tenant mode).
 
-Login into your created account:
+### Writing and maintaining procedures
 
-![login](readmepics/login.png)
-
-Update your account by clicking `Update` button.
-
-![account-page](readmepics/account-page.png)
-
-
-Start creating SOPs by clicking on the `ADD SOP` button from top right.
+Start creating SOPs by clicking the `New SOP` button from the top right.
 
 ![add-sop-btn](readmepics/add-sop-btn.png)
 
-
-Start writing your standard operating procedures. Add SOP title, purpuse, application and topics (tags) for the SOP to narrow down the search later.
-
-
-![top-sop](readmepics/top-sop.png)
-
-Add procedure steps in the text editor. You can add title, text content, links, images, gifs, align text.
+Add a title, purpose, application and topics, then write the procedure steps in the
+rich text editor: headings, bold/italic/underline, ordered and bullet lists, links,
+images and text alignment.
 
 ![text-editor](readmepics/text-editor.png)
 
-When you are done you can click `Save & view` button. You can set it to `Public` (people without an account can see the SOP) by clicking the `Private` button and vice-versa (by default only people with account on app can view it). You can delete it if it's no longer relevant or update it.
-
+When you are done, click `Save and view`. You can toggle the SOP between `Private` and
+`Public` (public SOPs can be read without an account), update it later, or delete it
+when it is no longer relevant.
 
 ![sop-buttons](readmepics/sop-buttons.png)
 
-Once saved you can update the SOP by clicking on the `Update SOP` button (this can be done only by SME - Subject Matter Experts and admins). 
+Once saved, writers (SMEs and Admins) can update the SOP with the `Update SOP` button.
 
 ![update-sop-btn](readmepics/update-sop-btn.png)
 
+### Feedback that improves the library
 
-On the main page now you can see the SOP you just created. Under the search input you can see some tags created from topics on which you can filter by departments for example: SOPs related to Operations.
+- Readers rate a procedure as helpful or not helpful.
+- The dashboard surfaces badly rated SOPs to improve, plus a word cloud of searches
+  that returned no results - the documentation gaps.
+
+### Roles and team management
+
+- **Reader** - reads and rates SOPs.
+- **SME** (Subject Matter Expert) - reads, rates and writes SOPs.
+- **Admin** - everything above, plus managing users.
+- Admins invite teammates by email with an invite link (valid for 30 days) and can
+  remove users later.
+
+### Account
+
+Update your account (avatar, for example) by clicking the `Update profile` button.
+
+![account-page](readmepics/account-page.png)
+
+The account page also gives you usage stats, your own SOPs, the search archive, and
+user management for admins. Members can delete their own account; the workspace owner
+cannot be deleted.
+
+### Public pages
+
+- Public SOP library, about page, contact form, cookie policy, GDPR and terms pages.
+- Responsive layout (desktop, tablet, mobile) with a light theme.
+
+
+## Screenshots
+
+Login and registration:
+
+| Login | Create an account |
+| --- | --- |
+| ![login](readmepics/login.png) | ![create-account](readmepics/create-account.png) |
+
+The SOP library, with full-text search and topic filters:
 
 ![sop-list](readmepics/sop-list.png)
 
+Reading a procedure - readers can rate it:
 
-On your account you will see some useful information which can help you improve SOPs as time goes.
+![sop-view](readmepics/sop-view.png)
 
-On `Stats` tab you can see if the SOPs are used in your organization how many readers/writers are registered, number of SOPs written and number of views. In addition, you'll see SOPs that have a bad rating and on which you can take action right away. 
+![rate-sop](readmepics/rate-sop.png)
+
+Writing a procedure with the rich text editor:
+
+![top-sop](readmepics/top-sop.png)
+
+Account dashboard - stats, my SOPs, search archive and users:
 
 ![stats](readmepics/stats.png)
 
-On `My SOP's` tab you can see the SOPs you've written with some useful stats per SOP article.
-
 ![my-sops](readmepics/my-sops.png)
 
-On `Search Archive` tab you can see searches that had no SOP results. This is useful to see what SOPs need to be created next.
+Searches that returned no results, so you know what to document next:
 
 ![unrelated-search](readmepics/unrelated-search.png)
 
-On `Users` tab you can start adding users in the application. If you click on `Add a new user` button you'll be redirected to add user page.
+Managing users and inviting a new one:
 
 ![add-users-tab](readmepics/add-users-tab.png)
 
-Add users in the application by inviting them via an invite link. 
-There are 3 roles available. The Reader can view and rate SOPs. The SME (Subject Matter Expert) can read and write SOPs and the Admin can do all of the above. Add email and click on the `Get invite link` button. Now send the link via email, teams, slack any other text comunication platform you use to the user with that email. The user once will access that link will create an account and be able to use the application. 
-
 ![add-user-form](readmepics/add-user-form.png)
 
-You will be able to remove users from your account Users tab.
+The library on mobile:
 
-Users will be able to rate the SOPs. If on `My SOP's` tab you have SOPs with negative rating you will need to improve the SOP.  
-
-![rate-sop](readmepics/rate-sop.png)
+<img src="readmepics/mobile-sops.png" alt="mobile" width="320">

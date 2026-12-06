@@ -32,10 +32,12 @@
                     <a x-cloak x-show="!confirmDelete" class="button is-light" href="/sop/logout">
                         Log out
                     </a>
+                    {% if user.tenant_id != user.user_id %}
                     <button x-cloak x-show="!confirmDelete" x-on:click.prevent="confirmDelete = true;"
                         class="button is-danger is-light">
                         Delete account
                     </button>
+                    {% endif %}
                 </div>
 
             </div>

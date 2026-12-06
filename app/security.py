@@ -1,3 +1,4 @@
+import uuid
 from datetime import UTC, datetime, timedelta
 
 import jwt
@@ -24,7 +25,9 @@ def verify_password(password: str, password_hash: str) -> bool:
 def create_access_token(user_id: str, expire_days: int = TOKEN_TTL_DAYS) -> str:
     expire = datetime.now(UTC) + timedelta(days=expire_days)
     return jwt.encode(
-        {"sub": user_id, "exp": expire},
+        # jti keeps tokens unique: logging out blacklists the token, and a new
+        # login in the same second would otherwise reproduce the same JWT.
+        {"sub": user_id, "exp": expire, "jti": uuid.uuid4().hex},
         settings.SECRET,
         algorithm="HS256",
     )
