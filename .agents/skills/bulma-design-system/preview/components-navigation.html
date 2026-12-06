@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulma Design System — Navigation</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma/css/bulma.css">
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bulma-white); color: var(--bulma-black); padding: 40px; }
+    .page-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .page-subtitle { font-size: 16px; color: var(--bulma-grey); margin-bottom: 40px; }
+    .section-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bulma-grey-dark); }
+    .demo-section { margin-bottom: 48px; }
+    .demo-note { font-size: 13px; color: var(--bulma-grey); margin-bottom: 16px; }
+    .navbar-demo { margin-bottom: 24px; border: 1px solid var(--bulma-grey-lighter); border-radius: var(--bulma-radius); }
+  </style>
+</head>
+<body class="is-family-sans-serif">
+  <p class="page-title">Navigation</p>
+  <p class="page-subtitle">Bulma's navbar, tabs, breadcrumb, and pagination components.</p>
+
+  <p class="section-title">Navbar — Default</p>
+  <div class="demo-section">
+    <div class="navbar-demo">
+      <nav class="navbar" role="navigation" aria-label="main navigation">
+        <div class="navbar-brand">
+          <a class="navbar-item" href="/">
+            <strong style="color: var(--bulma-primary);">Bulma</strong>
+          </a>
+          <a role="button" class="navbar-burger" aria-label="menu">
+            <span></span><span></span><span></span>
+          </a>
+        </div>
+        <div class="navbar-menu">
+          <div class="navbar-start">
+            <a class="navbar-item">Home</a>
+            <a class="navbar-item">Documentation</a>
+            <a class="navbar-item">Components</a>
+          </div>
+          <div class="navbar-end">
+            <div class="navbar-item">
+              <div class="buttons">
+                <a class="button is-primary is-small"><strong>Sign up</strong></a>
+                <a class="button is-light is-small">Log in</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <p class="section-title">Navbar — Colored Variants</p>
+  <div class="demo-section">
+    <div class="navbar-demo">
+      <nav class="navbar is-primary" role="navigation" aria-label="primary navigation">
+        <div class="navbar-brand">
+          <a class="navbar-item" style="color: var(--bulma-white);"><strong>Primary Navbar</strong></a>
+        </div>
+      </nav>
+    </div>
+    <div class="navbar-demo">
+      <nav class="navbar is-info" role="navigation" aria-label="info navigation">
+        <div class="navbar-brand">
+          <a class="navbar-item" style="color: var(--bulma-white);"><strong>Info Navbar</strong></a>
+        </div>
+      </nav>
+    </div>
+    <div class="navbar-demo">
+      <nav class="navbar is-dark" role="navigation" aria-label="dark navigation">
+        <div class="navbar-brand">
+          <a class="navbar-item" style="color: var(--bulma-white);"><strong>Dark Navbar</strong></a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <p class="section-title">Tabs</p>
+  <div class="demo-section">
+    <p class="demo-note">.tabs .is-boxed — boxed tab style with background on active</p>
+    <div class="tabs is-boxed" style="margin-bottom: 16px;">
+      <ul>
+        <li class="is-active"><a>Pictures</a></li>
+        <li><a>Music</a></li>
+        <li><a>Videos</a></li>
+        <li><a>Documents</a></li>
+      </ul>
+    </div>
+    <p class="demo-note">.tabs .is-toggle .is-toggle-rounded — toggle style with rounded capsule</p>
+    <div class="tabs is-toggle is-toggle-rounded" style="margin-bottom: 16px;">
+      <ul>
+        <li class="is-active"><a>All</a></li>
+        <li><a>Public</a></li>
+        <li><a>Private</a></li>
+      </ul>
+    </div>
+    <p class="demo-note">.tabs .is-centered — centered alignment</p>
+    <div class="tabs is-centered">
+      <ul>
+        <li class="is-active"><a>Overview</a></li>
+        <li><a>Features</a></li>
+        <li><a>Pricing</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="section-title">Breadcrumb</p>
+  <div class="demo-section">
+    <nav class="breadcrumb" aria-label="breadcrumbs">
+      <ul>
+        <li><a href="#">Bulma</a></li>
+        <li><a href="#">Documentation</a></li>
+        <li><a href="#">Components</a></li>
+        <li class="is-active"><a href="#" aria-current="page">Navigation</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <p class="section-title">Pagination</p>
+  <div class="demo-section">
+    <nav class="pagination is-centered" role="navigation" aria-label="pagination">
+      <a class="pagination-previous">Previous</a>
+      <a class="pagination-next">Next</a>
+      <ul class="pagination-list">
+        <li><a class="pagination-link" aria-label="Page 1">1</a></li>
+        <li><span class="pagination-ellipsis">…</span></li>
+        <li><a class="pagination-link is-current" aria-label="Page 4" aria-current="page">4</a></li>
+        <li><span class="pagination-ellipsis">…</span></li>
+        <li><a class="pagination-link" aria-label="Page 8">8</a></li>
+      </ul>
+    </nav>
+  </div>
+</body>
+</html>

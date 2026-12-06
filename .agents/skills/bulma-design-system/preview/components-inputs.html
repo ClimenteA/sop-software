@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulma Design System — Form Inputs</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma/css/bulma.css">
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bulma-white); color: var(--bulma-black); padding: 40px; }
+    .page-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .page-subtitle { font-size: 16px; color: var(--bulma-grey); margin-bottom: 40px; }
+    .section-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bulma-grey-dark); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 32px; margin-bottom: 48px; }
+    .form-card { background: var(--bulma-light); padding: 24px; border-radius: 8px; }
+    .form-card-title { font-weight: 600; font-size: 15px; margin-bottom: 16px; }
+    .form-group { margin-bottom: 20px; }
+    .demo-section { margin-bottom: 48px; }
+  </style>
+</head>
+<body class="is-family-sans-serif">
+  <p class="page-title">Form Inputs</p>
+  <p class="page-subtitle">Bulma's form components — inputs, textareas, selects, checkboxes, and validation states.</p>
+
+  <p class="section-title">Input Variants</p>
+  <div class="form-grid">
+    <div class="form-card">
+      <p class="form-card-title">Default Input</p>
+      <div class="field">
+        <label class="label">Name</label>
+        <div class="control">
+          <input class="input" type="text" placeholder="e.g. John Doe">
+        </div>
+      </div>
+      <div class="field">
+        <label class="label">Email</label>
+        <div class="control">
+          <input class="input" type="email" placeholder="e.g. john@example.com">
+        </div>
+      </div>
+    </div>
+    <div class="form-card">
+      <p class="form-card-title">Validation States</p>
+      <div class="field">
+        <label class="label">Success</label>
+        <div class="control">
+          <input class="input is-success" type="text" value="Valid input">
+        </div>
+        <p class="help is-success">This field is valid</p>
+      </div>
+      <div class="field">
+        <label class="label">Danger</label>
+        <div class="control">
+          <input class="input is-danger" type="text" value="Invalid input">
+        </div>
+        <p class="help is-danger">This field is required</p>
+      </div>
+    </div>
+    <div class="form-card">
+      <p class="form-card-title">Sizes</p>
+      <div class="field">
+        <label class="label">Small</label>
+        <div class="control">
+          <input class="input is-small" type="text" placeholder="Small input">
+        </div>
+      </div>
+      <div class="field">
+        <label class="label">Normal</label>
+        <div class="control">
+          <input class="input" type="text" placeholder="Normal input">
+        </div>
+      </div>
+      <div class="field">
+        <label class="label">Medium</label>
+        <div class="control">
+          <input class="input is-medium" type="text" placeholder="Medium input">
+        </div>
+      </div>
+      <div class="field">
+        <label class="label">Large</label>
+        <div class="control">
+          <input class="input is-large" type="text" placeholder="Large input">
+        </div>
+      </div>
+    </div>
+    <div class="form-card">
+      <p class="form-card-title">Textarea</p>
+      <div class="field">
+        <label class="label">Message</label>
+        <div class="control">
+          <textarea class="textarea" placeholder="Type your message here…"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="form-card">
+      <p class="form-card-title">Select</p>
+      <div class="field">
+        <label class="label">Category</label>
+        <div class="control">
+          <div class="select is-fullwidth">
+            <select>
+              <option>Select a category</option>
+              <option>Design</option>
+              <option>Engineering</option>
+              <option>Marketing</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label">Multi-select</label>
+        <div class="control">
+          <div class="select is-multiple is-fullwidth">
+            <select multiple size="3">
+              <option>Option A</option>
+              <option>Option B</option>
+              <option>Option C</option>
+              <option>Option D</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="form-card">
+      <p class="form-card-title">Checkbox &amp; Radio</p>
+      <div class="field">
+        <div class="control">
+          <label class="checkbox">
+            <input type="checkbox"> I agree to the terms
+          </label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="control">
+          <label class="checkbox">
+            <input type="checkbox" checked> Subscribed to newsletter
+          </label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="control">
+          <label class="radio">
+            <input type="radio" name="plan" checked> Monthly
+          </label>
+          <label class="radio">
+            <input type="radio" name="plan"> Yearly
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-title">Combined Form Example</p>
+  <div style="max-width: 480px; margin-bottom: 48px;">
+    <div class="field">
+      <label class="label">Full Name</label>
+      <div class="control has-icons-left">
+        <input class="input" type="text" placeholder="Full name">
+        <span class="icon is-small is-left"><i class="fas fa-user"></i></span>
+      </div>
+    </div>
+    <div class="field">
+      <label class="label">Email</label>
+      <div class="control has-icons-left">
+        <input class="input is-success" type="email" value="user@example.com">
+        <span class="icon is-small is-left"><i class="fas fa-envelope"></i></span>
+      </div>
+      <p class="help is-success">Email is available</p>
+    </div>
+    <div class="field">
+      <label class="label">Password</label>
+      <div class="control has-icons-left">
+        <input class="input is-danger" type="password" value="123">
+        <span class="icon is-small is-left"><i class="fas fa-lock"></i></span>
+      </div>
+      <p class="help is-danger">Password must be at least 8 characters</p>
+    </div>
+    <div class="field">
+      <div class="control">
+        <label class="checkbox">
+          <input type="checkbox"> Remember me
+        </label>
+      </div>
+    </div>
+    <div class="field is-grouped">
+      <div class="control">
+        <button class="button is-primary">Submit</button>
+      </div>
+      <div class="control">
+        <button class="button is-light">Cancel</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulma Design System — Modals &amp; Overlays</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma/css/bulma.css">
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bulma-white); color: var(--bulma-black); padding: 40px; }
+    .page-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .page-subtitle { font-size: 16px; color: var(--bulma-grey); margin-bottom: 40px; }
+    .section-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bulma-grey-dark); }
+    .demo-section { margin-bottom: 48px; }
+    .demo-note { font-size: 13px; color: var(--bulma-grey); margin-bottom: 16px; }
+    .modal-preview { position: relative; background: var(--bulma-light); border-radius: var(--bulma-radius); padding: 40px; min-height: 400px; }
+    .modal-backdrop { position: absolute; inset: 0; background: var(--bulma-black); opacity: 0.4; border-radius: var(--bulma-radius); }
+    .modal-card-preview { background: var(--bulma-white); border-radius: var(--bulma-radius); box-shadow: var(--bulma-shadow); max-width: 560px; margin: 0 auto; overflow: hidden; }
+    .modal-head-preview { padding: 16px 20px; background: var(--bulma-white); border-bottom: 1px solid var(--bulma-grey-lighter); display: flex; align-items: center; justify-content: space-between; }
+    .modal-body-preview { padding: 24px 20px; min-height: 120px; }
+    .modal-foot-preview { padding: 12px 20px; background: var(--bulma-light); display: flex; gap: 8px; justify-content: flex-end; }
+    .panel-preview { max-width: 360px; }
+    .message-preview { margin-bottom: 16px; }
+  </style>
+</head>
+<body class="is-family-sans-serif">
+  <p class="page-title">Modals &amp; Overlays</p>
+  <p class="page-subtitle">Bulma's modal, message, and panel components for overlays and elevated content.</p>
+
+  <p class="section-title">Modal Card</p>
+  <div class="demo-section">
+    <p class="demo-note">.modal .modal-card — overlay backdrop + card with head/body/foot slots</p>
+    <div class="modal-preview">
+      <div class="modal-backdrop"></div>
+      <div class="modal-card-preview" style="position: relative; z-index: 1; margin-top: 40px;">
+        <div class="modal-head-preview">
+          <p style="font-weight: 700; font-size: 18px;">Modal Title</p>
+          <button class="delete" aria-label="close" style="width: 24px; height: 24px;"></button>
+        </div>
+        <div class="modal-body-preview">
+          <p style="margin-bottom: 12px;">This is a modal card preview. In a live Bulma app, the full <code>.modal.is-active</code> pattern includes:</p>
+          <ul style="margin-left: 20px; color: var(--bulma-grey-dark);">
+            <li><code>.modal-background</code> — dark overlay backdrop</li>
+            <li><code>.modal-card</code> — the floating card container</li>
+            <li><code>.modal-card-head</code> — title + close button</li>
+            <li><code>.modal-card-body</code> — scrollable content area</li>
+            <li><code>.modal-card-foot</code> — action buttons</li>
+          </ul>
+        </div>
+        <div class="modal-foot-preview">
+          <button class="button is-success is-small">Save changes</button>
+          <button class="button is-small">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-title">Messages</p>
+  <div class="demo-section" style="max-width: 560px;">
+    <div class="message-preview">
+      <article class="message is-primary">
+        <div class="message-header">
+          <p>Primary Message</p>
+          <button class="delete" aria-label="delete"></button>
+        </div>
+        <div class="message-body">
+          This is a primary message with a header and dismiss button.
+        </div>
+      </article>
+    </div>
+    <div class="message-preview">
+      <article class="message is-info">
+        <div class="message-header">
+          <p>Info Message</p>
+          <button class="delete" aria-label="delete"></button>
+        </div>
+        <div class="message-body">
+          Informational content goes here. Use for tips, help, and context.
+        </div>
+      </article>
+    </div>
+    <div class="message-preview">
+      <article class="message is-success">
+        <div class="message-header">
+          <p>Success Message</p>
+          <button class="delete" aria-label="delete"></button>
+        </div>
+        <div class="message-body">
+          Operation completed successfully.
+        </div>
+      </article>
+    </div>
+    <div class="message-preview">
+      <article class="message is-danger">
+        <div class="message-header">
+          <p>Error Message</p>
+          <button class="delete" aria-label="delete"></button>
+        </div>
+        <div class="message-body">
+          Something went wrong. Please check your input and try again.
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <p class="section-title">Panel</p>
+  <div class="demo-section">
+    <div class="panel-preview">
+      <nav class="panel">
+        <p class="panel-heading">Repositories</p>
+        <p class="panel-tabs">
+          <a class="is-active">All</a>
+          <a>Public</a>
+          <a>Private</a>
+          <a>Sources</a>
+          <a>Forks</a>
+        </p>
+        <div class="panel-block">
+          <span class="panel-icon"><i class="fas fa-book"></i></span>
+          bulma
+        </div>
+        <div class="panel-block">
+          <span class="panel-icon"><i class="fas fa-book"></i></span>
+          bulma-extensions
+        </div>
+        <div class="panel-block">
+          <span class="panel-icon"><i class="fas fa-book"></i></span>
+          bulma-start
+        </div>
+        <div class="panel-block">
+          <span class="panel-icon"><i class="fas fa-book"></i></span>
+          jgthms.github.io
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <p class="section-title">Tags</p>
+  <div class="demo-section">
+    <div class="tags">
+      <span class="tag is-primary">Primary</span>
+      <span class="tag is-info">Info</span>
+      <span class="tag is-success">Success</span>
+      <span class="tag is-warning">Warning</span>
+      <span class="tag is-danger">Danger</span>
+      <span class="tag is-link">Link</span>
+    </div>
+    <div class="tags" style="margin-top: 12px;">
+      <span class="tag is-primary is-light">Light Primary</span>
+      <span class="tag is-info is-light">Light Info</span>
+      <span class="tag is-success is-light">Light Success</span>
+    </div>
+    <div class="tags" style="margin-top: 12px;">
+      <span class="tag is-rounded is-primary">Rounded</span>
+      <span class="tag is-rounded is-info">Rounded</span>
+      <span class="tag is-rounded is-success">Rounded</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,26 +1,265 @@
-html,
-body,
-textarea,
-input,
-* {
-    font-family: 'Poppins', 'Gill Sans', sans-serif;
+/* ==========================================================================
+   SOP theme layer on top of Bulma v1
+   --------------------------------------------------------------------------
+   The app is rethemed through Bulma's own custom properties, so every
+   component state (hover, focus, inverted, light) stays coherent.
+   No color is hardcoded here: everything derives from the tokens below.
+   ========================================================================== */
+
+:root {
+    /* Signature accent: archive green. One accent for actions, links, focus. */
+    --bulma-primary-h: 168deg;
+    --bulma-primary-s: 45%;
+    --bulma-primary-l: 24%;
+    /* Bulma derives the text color placed on the accent. Its default is
+       near-black (meant for the light turquoise), so force white: ~8:1. */
+    --bulma-primary-invert-l: 100%;
+    --bulma-primary-on-scheme-l: 26%;
+
+    --bulma-link-h: 168deg;
+    --bulma-link-s: 45%;
+    --bulma-link-l: 24%;
+    /* Link text sits on the white scheme; 26% keeps it at ~7:1 contrast. */
+    --bulma-link-on-scheme-l: 26%;
+
+    /* Type: a working-manual serif for display, a grotesk for the interface. */
+    --bulma-family-primary: "Instrument Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --bulma-family-secondary: "Newsreader", Georgia, "Times New Roman", serif;
+    --app-font-display: var(--bulma-family-secondary);
+
+    --app-navbar-height: 3.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--app-navbar-height) + 1rem);
 }
 
 [x-cloak] {
     display: none !important;
 }
 
-.fixed-bottom {
+.app-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Mobile browsers: use the visible viewport so the footer stays at the end. */
+    min-height: 100dvh;
+}
+
+.app-main {
+    flex: 1 0 auto;
+}
+
+/* Display type carries the identity: serif titles, sans interface. */
+.title,
+.subtitle,
+.content h1,
+.content h2,
+.content h3,
+.content h4,
+.content h5,
+.content h6,
+.modal-card-title {
+    font-family: var(--app-font-display);
+    letter-spacing: -0.01em;
+}
+
+.text-muted {
+    color: var(--bulma-text-weak);
+}
+
+:focus-visible {
+    outline: 2px solid var(--bulma-primary);
+    outline-offset: 2px;
+}
+
+/* Keyboard users land here first; it stays out of the way otherwise. */
+.skip-link {
     position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    width: fit-content;
+    top: -5rem;
+    left: 1rem;
+    z-index: 100;
+    transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Chrome: sticky navbar, quiet footer
+   -------------------------------------------------------------------------- */
+
+.app-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    min-height: var(--app-navbar-height);
+    background: color-mix(in srgb, var(--bulma-scheme-main) 85%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    border-bottom: 1px solid var(--bulma-border-weak);
+    box-shadow: none;
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    margin-right: 0.6rem;
+    border-radius: var(--bulma-radius);
+    background: var(--bulma-primary);
+    color: var(--bulma-primary-invert);
+    flex-shrink: 0;
+}
+
+.brand-mark svg {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.app-footer {
+    flex-shrink: 0;
+    padding: 2.5rem 1.5rem 2rem;
+    margin-top: 2rem;
+}
+
+.footer-bottom {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--bulma-border-weak);
+}
+
+.footer-links a {
+    display: inline-block;
+    padding: 0.15rem 0;
+}
+
+/* --------------------------------------------------------------------------
+   Surfaces and content patterns
+   -------------------------------------------------------------------------- */
+
+/* A page-header band that follows the theme tokens. */
+.band {
+    background: var(--bulma-scheme-main-bis);
+    border-bottom: 1px solid var(--bulma-border-weak);
+}
+
+.surface-soft {
+    background: var(--bulma-scheme-main-bis);
+}
+
+.reading {
+    max-width: 72ch;
+}
+
+/* SOP cards lift toward the reader instead of sitting flat in a grid. */
+.sop-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--bulma-border-weak);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.sop-card .card-content {
+    flex: 1;
+}
+
+.sop-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--bulma-primary);
+    box-shadow: var(--bulma-shadow);
+}
+
+/* Card titles stay calm; the card itself signals clickability. */
+.card .title a {
+    color: inherit;
+}
+
+.card .title a:hover {
+    color: var(--bulma-link-text);
 }
 
 .small-form {
-    max-width: fit-content;
+    max-width: 32rem;
     margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Forms
+   -------------------------------------------------------------------------- */
+
+/* Bulma stretches the icon wrapper to the control height. Without this the
+   glyph fills the whole input; keep it at icon size instead. */
+.control.has-icons-left .icon svg,
+.control.has-icons-right .icon svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Auth pages: form on the left, a quiet working image on the right
+   -------------------------------------------------------------------------- */
+
+.auth-art {
+    background-position: center;
+    background-size: cover;
+    min-height: 26rem;
+}
+
+/* Padding lives on an inner wrapper: `.columns.is-gapless > .column`
+   forces padding: 0 !important, so a column can never be padded. */
+.auth-panel {
+    padding: 1.5rem;
+}
+
+@media screen and (min-width: 769px) {
+    .auth-panel {
+        padding: 2.5rem;
+    }
+}
+
+.auth-art-login {
+    background-image: url("/public/assets/auth-login.jpg");
+}
+
+.auth-art-register {
+    background-image: url("/public/assets/auth-register.jpg");
+}
+
+/* Avatars fill their fixed-size frame and crop to it, instead of
+   overflowing it (Bulma's .image img keeps height: auto). */
+.image img.avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--bulma-radius-rounded);
+}
+
+/* --------------------------------------------------------------------------
+   Utilities kept for the templates
+   -------------------------------------------------------------------------- */
+
+.svg {
+    height: 1.25rem;
+    width: 1.25rem;
+}
+
+.svg-small {
+    height: 1rem;
+    width: 1rem;
+}
+
+.w-full {
+    width: 100%;
 }
 
 .overflow-hidden {
@@ -35,126 +274,35 @@ input,
     object-fit: contain;
 }
 
-.svg {
-    height: 1.5rem;
-    width: 1.5rem;
-}
+/* --------------------------------------------------------------------------
+   Responsive and motion
+   -------------------------------------------------------------------------- */
 
-.svg-small {
-    height: 1rem;
-    width: 1rem;
-}
-
-.mt-12 {
-    margin-top: 12rem;
-}
-
-/* Bulma v1 dropped the .heading helper, keep the old look. */
-.heading {
-    display: block;
-    font-size: 11px;
-    letter-spacing: 1px;
-    margin-bottom: 5px;
-    text-transform: uppercase;
-}
-
-.help-text {
-    position: absolute;
-    left: 10px;
-    bottom: 3px;
-}
-
-.min-100vh {
-    min-height: 100vh;
-}
-
-.w-full {
-    width: 100%;
-}
-
-@media screen and (max-width: 800px) {
-
+@media screen and (max-width: 768px) {
     .is-64x64 {
         height: 48px !important;
         width: 48px !important;
     }
 
-    .is-size-4 {
-        font-size: 1.25rem !important;
-    }
-
-    .is-size-5 {
-        font-size: 1rem !important;
-    }
-
-    .title.is-5 {
-        font-size: 1rem !important;
-    }
-
-    .subtitle.is-6 {
-        font-size: .9rem !important;
-    }
-
-    .svg {
-        height: 1rem;
-        width: 1rem;
-    }
-
     .media-content {
         overflow: hidden;
     }
+
+    .app-footer {
+        padding-bottom: 1.5rem;
+    }
 }
 
-
-@media screen and (min-width: 1440px) {
-
-    .is-flex-wrap-wrap {
-        flex-wrap: nowrap !important;
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 
-}
-
-
-.bottom-divider {
-    border-bottom: 1px solid lightgrey;
-}
-
-.red-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 100%;
-    display: inline-block;
-    position: absolute;
-    top: -5px;
-    right: -5px;
-    overflow: auto;
-    z-index: 99;
-    background: lightcoral;
-}
-
-.w-fit-content {
-    min-width: fit-content;
-}
-
-.inner-shadow {
-    box-shadow: inset -10px 0px 12px 2px #efefef;
-    border-radius: 5px;
-}
-
-.overflow-hidden {
-    overflow-y: hidden;
-    overflow-x: auto;
-}
-
-.main-y-margin {
-    margin-top: 4rem;
-    margin-bottom: 4rem;
-}
-/* Keep card titles readable (Bulma v1 colours links by default). */
-.card .title a {
-    color: inherit;
-}
-
-.card .title a:hover {
-    color: var(--bulma-link-text);
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

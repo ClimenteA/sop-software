@@ -1,0 +1,138 @@
+/* ================================================================
+   Bulma Design System — Theme Tokens
+
+   This file defines all design tokens for the Bulma Design System.
+   Colors are Bulma's default CSS custom property definitions.
+
+   Downstream code MUST reference these variables (var(--bulma-*)),
+   never hardcode hex, HSL, or rgba values directly.
+
+   To retheme: override these variables BEFORE loading this file,
+   or load a different Bulma CSS preset.
+
+   Include order:
+     <link rel="stylesheet" href="colors_and_type.css">
+   Or load Bulma CSS first, then this file for extended tokens.
+   ================================================================ */
+
+:root {
+    /* ══════════════════════════════════════════════════════════════
+     Color — Brand & Semantic
+     These are Bulma's default values. Override to retheme.
+     Downstream code references var(--bulma-primary), never hsl(...).
+     ══════════════════════════════════════════════════════════════ */
+    --bulma-primary: hsl(171, 100%, 41%);
+    --bulma-link: hsl(217, 71%, 53%);
+    --bulma-info: hsl(217, 71%, 53%);
+    --bulma-success: hsl(142, 71%, 45%);
+    --bulma-warning: hsl(48, 100%, 67%);
+    --bulma-danger: hsl(348, 100%, 61%);
+
+    /* ── Color — Neutral Palette ── */
+    --bulma-light: hsl(0, 0%, 96%);
+    --bulma-dark: hsl(0, 0%, 14%);
+
+    /* ── Color — Derived Surfaces ──
+     Light variants of each brand color for subtle backgrounds */
+    --bulma-primary-light: hsl(171, 100%, 96%);
+    --bulma-info-light: hsl(217, 71%, 96%);
+    --bulma-success-light: hsl(142, 71%, 96%);
+    --bulma-warning-light: hsl(48, 100%, 96%);
+    --bulma-danger-light: hsl(348, 100%, 96%);
+
+    /* ── Color — Text On Inverted ── */
+    --bulma-primary-invert: hsl(0, 0%, 100%);
+    --bulma-info-invert: hsl(0, 0%, 100%);
+    --bulma-success-invert: hsl(0, 0%, 100%);
+    --bulma-warning-invert: hsl(0, 0%, 4%);
+    --bulma-danger-invert: hsl(0, 0%, 100%);
+
+    /* ══════════════════════════════════════════════════════════════
+     Typography
+     ══════════════════════════════════════════════════════════════ */
+    --bulma-family-sans-serif:
+        "Inter", BlinkMacSystemFont, -apple-system, "Segoe UI", "Roboto",
+        "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
+        "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+    --bulma-family-monospace:
+        "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+        "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", monospace;
+    --bulma-family-rendered:
+        "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+        Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue",
+        Helvetica, Arial, sans-serif;
+
+    /* ── Type Scale (px) ── */
+    --bulma-size-7: 12px;
+    --bulma-size-6: 14px;
+    --bulma-size-5: 16px;
+    --bulma-size-4: 20px;
+    --bulma-size-3: 24px;
+    --bulma-size-2: 28px;
+    --bulma-size-1: 32px;
+    --bulma-size-h1: 40px;
+
+    /* ── Font Weights ── */
+    --bulma-weight-light: 300;
+    --bulma-weight-normal: 400;
+    --bulma-weight-medium: 500;
+    --bulma-weight-semibold: 600;
+    --bulma-weight-bold: 700;
+
+    /* ══════════════════════════════════════════════════════════════
+     Spacing
+     ══════════════════════════════════════════════════════════════ */
+    --bulma-spacing-0: 0;
+    --bulma-spacing-1: 0.25rem;
+    --bulma-spacing-2: 0.5rem;
+    --bulma-spacing-3: 0.75rem;
+    --bulma-spacing-4: 1rem;
+    --bulma-spacing-5: 1.5rem;
+    --bulma-spacing-6: 3rem;
+
+    /* ══════════════════════════════════════════════════════════════
+     Border Radius
+     ══════════════════════════════════════════════════════════════ */
+    --bulma-radius-default: 3px;
+    --bulma-radius-small: 2px;
+    --bulma-radius-rounded: 290486px;
+    --bulma-radius: var(--bulma-radius-default);
+
+    /* ══════════════════════════════════════════════════════════════
+     Breakpoints
+     ══════════════════════════════════════════════════════════════ */
+    --bulma-desktop: 1024px;
+    --bulma-widescreen: 1216px;
+    --bulma-fullhd: 1408px;
+
+    /* ══════════════════════════════════════════════════════════════
+     Container Widths
+     ══════════════════════════════════════════════════════════════ */
+    --bulma-container-max-tablet: 769px;
+    --bulma-container-max-desktop: 960px;
+    --bulma-container-max-widescreen: 1152px;
+    --bulma-container-max-fullhd: 1344px;
+
+    /* ══════════════════════════════════════════════════════════════
+     Semantic Alias Tokens
+     Map logical names to Bulma theme tokens.
+     Override --bulma-* above to retheme — aliases follow.
+     ══════════════════════════════════════════════════════════════ */
+    --bg: var(--bulma-white);
+    --surface: var(--bulma-light);
+    --fg: var(--bulma-black);
+    --muted: var(--bulma-grey);
+    --border: var(--bulma-grey-lighter);
+    --accent: var(--bulma-primary);
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

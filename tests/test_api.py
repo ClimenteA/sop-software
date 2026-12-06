@@ -23,6 +23,18 @@ def test_health(client):
     assert response.json() == {"status": "ok"}
 
 
+def test_root_redirects_browsers_to_sop_library(client):
+    response = client.get("/", headers={"accept": "text/html"}, follow_redirects=False)
+    assert response.status_code == 302
+    assert response.headers["location"] == "/sop/sops"
+
+
+def test_root_keeps_plain_text_for_api_clients(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert response.json() == "It works!"
+
+
 def test_sqlite_runs_in_wal_mode(client):
     import sqlite3
 

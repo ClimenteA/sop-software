@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulma Design System — Typography Specimens</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma/css/bulma.css">
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bulma-white); color: var(--bulma-black); padding: 40px; }
+    .page-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .page-subtitle { font-size: 16px; color: var(--bulma-grey); margin-bottom: 40px; }
+    .section-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bulma-grey-dark); }
+    .specimen { margin-bottom: 48px; }
+    .specimen-row { display: flex; align-items: baseline; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--bulma-grey-lighter); }
+    .specimen-meta { min-width: 180px; }
+    .specimen-label { font-weight: 600; font-size: 14px; }
+    .specimen-detail { font-size: 12px; color: var(--bulma-grey); margin-top: 2px; }
+    .specimen-sample { flex: 1; }
+    .weight-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-bottom: 48px; }
+    .weight-card { padding: 20px; background: var(--bulma-light); border-radius: 6px; }
+    .weight-label { font-size: 12px; color: var(--bulma-grey); margin-bottom: 8px; }
+    .weight-sample { font-size: 24px; }
+    .align-demo { padding: 20px; background: var(--bulma-light); border-radius: 6px; margin-bottom: 48px; }
+    .align-row { padding: 12px 0; border-bottom: 1px solid var(--bulma-grey-lighter); }
+    .align-label { font-size: 12px; color: var(--bulma-grey); margin-bottom: 4px; }
+    .color-demo { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-bottom: 48px; }
+    .color-card { padding: 16px; border-radius: 6px; }
+    .color-label { font-size: 12px; }
+  </style>
+</head>
+<body>
+  <p class="page-title">Typography Specimens</p>
+  <p class="page-subtitle">Bulma's type scale, weights, alignments, and text color utilities.</p>
+
+  <p class="section-title">Type Scale</p>
+  <div class="specimen">
+    <div class="specimen-row">
+      <div class="specimen-meta">
+        <p class="specimen-label">h1</p>
+        <p class="specimen-detail">40px · browser default</p>
+      </div>
+      <div class="specimen-sample">
+        <h1 class="is-family-sans-serif" style="font-weight: 700;">The quick brown fox</h1>
+      </div>
+    </div>
+    <div class="specimen-row">
+      <div class="specimen-meta">
+        <p class="specimen-label">.is-size-1</p>
+        <p class="specimen-detail">32px · Heading 2</p>
+      </div>
+      <div class="specimen-sample">
+        <p class="is-family-sans-serif" style="font-size: var(--bulma-size-1); font-weight: 700;">The quick brown fox</p>
+      </div>
+    </div>
+    <div class="specimen-row">
+      <div class="specimen-meta">
+        <p class="specimen-label">.is-size-2</p>
+        <p class="specimen-detail">28px · Heading 3</p>
+      </div>
+      <div class="specimen-sample">
+        <p class="is-family-sans-serif" style="font-size: var(--bulma-size-2); font-weight: 700;">The quick brown fox</p>
+      </div>
+    </div>
+    <div class="specimen-row">
+      <div class="specimen-meta">
+        <p class="specimen-label">.is-size-3</p>
+        <p class="specimen-detail">24px · Heading 4</p>
+      </div>
+      <div class="specimen-sample">
+        <p class="is-family-sans-serif" style="font-size: var(--bulma-size-3); font-weight: 700;">The quick brown fox</p>
+      </div>
+    </div>
+    <div class="specimen-row">
+      <div class="specimen-meta">
+        <p class="specimen-label">.is-size-4</p>
+        <p class="specimen-detail">20px · Subheading</p>
+      </div>
+      <div class="specimen-sample">
+        <p class="is-family-sans-serif" style="font-size: var(--bulma-size-4); font-weight: 700;">The quick brown fox</p>
+      </div>
+    </div>
+    <div class="specimen-row">
+      <div class="specimen-meta">
+        <p class="specimen-label">.is-size-5</p>
+        <p class="specimen-detail">16px · Body (default)</p>
+      </div>
+      <div class="specimen-sample">
+        <p class="is-family-sans-serif" style="font-size: var(--bulma-size-5);">The quick brown fox jumps over the lazy dog. This is the default body size used across Bulma components.</p>
+      </div>
+    </div>
+    <div class="specimen-row">
+      <div class="specimen-meta">
+        <p class="specimen-label">.is-size-6</p>
+        <p class="specimen-detail">14px · Small body</p>
+      </div>
+      <div class="specimen-sample">
+        <p class="is-family-sans-serif" style="font-size: var(--bulma-size-6);">The quick brown fox jumps over the lazy dog. Used for secondary text, metadata, and helper copy.</p>
+      </div>
+    </div>
+    <div class="specimen-row">
+      <div class="specimen-meta">
+        <p class="specimen-label">.is-size-7</p>
+        <p class="specimen-detail">12px · Caption</p>
+      </div>
+      <div class="specimen-sample">
+        <p class="is-family-sans-serif" style="font-size: var(--bulma-size-7);">The quick brown fox jumps over the lazy dog. Used for captions, labels, and fine print.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-title">Font Weights</p>
+  <div class="weight-grid">
+    <div class="weight-card">
+      <p class="weight-label">has-text-weight-light (300)</p>
+      <p class="weight-sample has-text-weight-light">Aa Bb Cc</p>
+    </div>
+    <div class="weight-card">
+      <p class="weight-label">has-text-weight-normal (400)</p>
+      <p class="weight-sample has-text-weight-normal">Aa Bb Cc</p>
+    </div>
+    <div class="weight-card">
+      <p class="weight-label">has-text-weight-medium (500)</p>
+      <p class="weight-sample has-text-weight-medium">Aa Bb Cc</p>
+    </div>
+    <div class="weight-card">
+      <p class="weight-label">has-text-weight-semibold (600)</p>
+      <p class="weight-sample has-text-weight-semibold">Aa Bb Cc</p>
+    </div>
+    <div class="weight-card">
+      <p class="weight-label">has-text-weight-bold (700)</p>
+      <p class="weight-sample has-text-weight-bold">Aa Bb Cc</p>
+    </div>
+  </div>
+
+  <p class="section-title">Text Alignment</p>
+  <div class="align-demo">
+    <div class="align-row">
+      <p class="align-label">has-text-left</p>
+      <p class="has-text-left">Left-aligned text using Bulma's has-text-left class.</p>
+    </div>
+    <div class="align-row">
+      <p class="align-label">has-text-centered</p>
+      <p class="has-text-centered">Center-aligned text using has-text-centered.</p>
+    </div>
+    <div class="align-row">
+      <p class="align-label">has-text-right</p>
+      <p class="has-text-right">Right-aligned text using has-text-right.</p>
+    </div>
+    <div class="align-row">
+      <p class="align-label">has-text-justified</p>
+      <p class="has-text-justified">Justified text using has-text-justified. This paragraph fills the full width and distributes spacing evenly between words for a clean, column-like reading experience.</p>
+    </div>
+  </div>
+
+  <p class="section-title">Text Color Utilities</p>
+  <div class="color-demo">
+    <div class="color-card" style="background: var(--bulma-black);">
+      <p class="color-label" style="color: var(--bulma-white);">var(--bulma-white)</p>
+    </div>
+    <div class="color-card" style="background: var(--bulma-white); border: 1px solid var(--bulma-grey-lighter);">
+      <p class="color-label" style="color: var(--bulma-black);">var(--bulma-black)</p>
+    </div>
+    <div class="color-card" style="background: var(--bulma-white); border: 1px solid var(--bulma-grey-lighter);">
+      <p class="color-label" style="color: var(--bulma-primary);">var(--bulma-primary)</p>
+    </div>
+    <div class="color-card" style="background: var(--bulma-white); border: 1px solid var(--bulma-grey-lighter);">
+      <p class="color-label" style="color: var(--bulma-info);">var(--bulma-info)</p>
+    </div>
+    <div class="color-card" style="background: var(--bulma-white); border: 1px solid var(--bulma-grey-lighter);">
+      <p class="color-label" style="color: var(--bulma-success);">var(--bulma-success)</p>
+    </div>
+    <div class="color-card" style="background: var(--bulma-white); border: 1px solid var(--bulma-grey-lighter);">
+      <p class="color-label" style="color: var(--bulma-warning);">var(--bulma-warning)</p>
+    </div>
+    <div class="color-card" style="background: var(--bulma-white); border: 1px solid var(--bulma-grey-lighter);">
+      <p class="color-label" style="color: var(--bulma-danger);">var(--bulma-danger)</p>
+    </div>
+    <div class="color-card" style="background: var(--bulma-white); border: 1px solid var(--bulma-grey-lighter);">
+      <p class="color-label" style="color: var(--bulma-grey);">var(--bulma-grey)</p>
+    </div>
+  </div>
+</body>
+</html>

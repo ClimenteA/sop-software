@@ -90,7 +90,11 @@ def create_app() -> FastAPI:
         return response
 
     @app.get("/")
-    async def it_works():
+    async def it_works(request: Request):
+        # Browsers land here first: send them to the SOP library.
+        if "text/html" in request.headers.get("accept", ""):
+            return RedirectResponse("/sop/sops", status_code=302)
+        # API clients keep the plain-text response.
         return "It works!"
 
     @app.get("/health")

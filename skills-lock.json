@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "bulma-design-system": {
+      "commit": "96b5fc663b63d4bef14921c1bf3f150609409786",
+      "computedHash": "0d92444e437e0f8072b8ed5a0ad3d6b17ff2faf3c476919f9c62421dd2cb38c0",
+      "skillPath": "SKILL.md",
+      "source": "sanathusk/ds-bulma-design-system",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

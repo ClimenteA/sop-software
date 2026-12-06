@@ -2,8 +2,41 @@
 {% import "sop/sop_edit_macro.html" as sopMacro %}
 
 
+{% block head %}
+<link href="/public/cdn.quilljs.com_1.3.6_quill.snow.css" rel="stylesheet">
+
+<style>
+    .ql-container {
+        height: auto;
+        font-size: 16px;
+    }
+
+    .no-resize-scrollbar {
+        resize: none;
+        overflow: hidden;
+        padding: 5px;
+    }
+
+    .ql-toolbar.ql-snow {
+        position: sticky;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 999;
+        background-color: var(--bulma-scheme-main);
+        border-bottom: 1px solid var(--bulma-border);
+        box-shadow: 0 1px 5px hsla(var(--bulma-shadow-h), var(--bulma-shadow-s), var(--bulma-shadow-l), 0.1);
+    }
+</style>
+{% endblock head %}
+
+
 {% block main %}
 
-{{ sopMacro.render(logged, is_writer, True, sop, all_topics) }}
+<section class="section">
+    <div class="container">
+        {{ sopMacro.render(logged, is_writer, True, sop, all_topics) }}
+    </div>
+</section>
 
 {% endblock main %}

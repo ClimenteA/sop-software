@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulma Design System — Neutral Palette</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma/css/bulma.css">
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bulma-white); color: var(--bulma-black); padding: 40px; }
+    .page-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .page-subtitle { font-size: 16px; color: var(--bulma-grey); margin-bottom: 40px; }
+    .section-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bulma-grey-dark); }
+    .neutral-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; margin-bottom: 48px; }
+    .neutral-swatch { border-radius: 8px; overflow: hidden; box-shadow: var(--bulma-shadow); }
+    .neutral-color { height: 100px; }
+    .neutral-info { padding: 12px 14px; background: var(--bulma-white); }
+    .neutral-name { font-weight: 600; font-size: 13px; margin-bottom: 2px; }
+    .neutral-hex { font-size: 12px; color: var(--bulma-grey); }
+    .neutral-token { font-size: 11px; color: var(--bulma-grey); margin-top: 4px; }
+    .usage-table { width: 100%; border-collapse: collapse; margin-bottom: 48px; }
+    .usage-table th { text-align: left; padding: 10px 14px; background: var(--bulma-light); font-size: 13px; font-weight: 600; border-bottom: 2px solid var(--bulma-grey-lighter); }
+    .usage-table td { padding: 10px 14px; font-size: 14px; border-bottom: 1px solid var(--bulma-grey-lighter); }
+    .usage-table td:first-child { font-size: 12px; }
+    .color-cell { width: 16px; height: 16px; border-radius: 3px; display: inline-block; vertical-align: middle; margin-right: 8px; border: 1px solid var(--bulma-grey-lighter); }
+  </style>
+</head>
+<body class="is-family-sans-serif">
+  <p class="page-title">Neutral Palette</p>
+  <p class="page-subtitle">Background, text, and border tones — all derived from the loaded Bulma theme.</p>
+
+  <p class="section-title">Swatches</p>
+  <div class="neutral-strip">
+    <div class="neutral-swatch">
+      <div class="neutral-color" style="background: var(--bulma-white); border-bottom: 1px solid var(--bulma-grey-lighter);"></div>
+      <div class="neutral-info">
+        <p class="neutral-name">White</p>
+        <p class="neutral-hex is-family-monospace" data-token="--bulma-white"></p>
+        <p class="neutral-token is-family-monospace">--bulma-white</p>
+      </div>
+    </div>
+    <div class="neutral-swatch">
+      <div class="neutral-color" style="background: var(--bulma-light);"></div>
+      <div class="neutral-info">
+        <p class="neutral-name">Light</p>
+        <p class="neutral-hex is-family-monospace" data-token="--bulma-light"></p>
+        <p class="neutral-token is-family-monospace">--bulma-light</p>
+      </div>
+    </div>
+    <div class="neutral-swatch">
+      <div class="neutral-color" style="background: var(--bulma-grey-lighter);"></div>
+      <div class="neutral-info">
+        <p class="neutral-name">Grey Lighter</p>
+        <p class="neutral-hex is-family-monospace" data-token="--bulma-grey-lighter"></p>
+        <p class="neutral-token is-family-monospace">--bulma-grey-lighter</p>
+      </div>
+    </div>
+    <div class="neutral-swatch">
+      <div class="neutral-color" style="background: var(--bulma-grey-light);"></div>
+      <div class="neutral-info">
+        <p class="neutral-name">Grey Light</p>
+        <p class="neutral-hex is-family-monospace" data-token="--bulma-grey-light"></p>
+        <p class="neutral-token is-family-monospace">--bulma-grey-light</p>
+      </div>
+    </div>
+    <div class="neutral-swatch">
+      <div class="neutral-color" style="background: var(--bulma-grey);"></div>
+      <div class="neutral-info">
+        <p class="neutral-name">Grey</p>
+        <p class="neutral-hex is-family-monospace" data-token="--bulma-grey"></p>
+        <p class="neutral-token is-family-monospace">--bulma-grey</p>
+      </div>
+    </div>
+    <div class="neutral-swatch">
+      <div class="neutral-color" style="background: var(--bulma-grey-dark);"></div>
+      <div class="neutral-info">
+        <p class="neutral-name">Grey Dark</p>
+        <p class="neutral-hex is-family-monospace" data-token="--bulma-grey-dark"></p>
+        <p class="neutral-token is-family-monospace">--bulma-grey-dark</p>
+      </div>
+    </div>
+    <div class="neutral-swatch">
+      <div class="neutral-color" style="background: var(--bulma-dark);"></div>
+      <div class="neutral-info">
+        <p class="neutral-name">Dark</p>
+        <p class="neutral-hex is-family-monospace" data-token="--bulma-dark"></p>
+        <p class="neutral-token is-family-monospace">--bulma-dark</p>
+      </div>
+    </div>
+    <div class="neutral-swatch">
+      <div class="neutral-color" style="background: var(--bulma-black);"></div>
+      <div class="neutral-info">
+        <p class="neutral-name">Black</p>
+        <p class="neutral-hex is-family-monospace" data-token="--bulma-black"></p>
+        <p class="neutral-token is-family-monospace">--bulma-black</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-title">Usage Map</p>
+  <table class="usage-table">
+    <thead>
+      <tr><th>Token</th><th>Color</th><th>Typical Usage</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="is-family-monospace">--bulma-white</td><td><span class="color-cell" style="background: var(--bulma-white);"></span></td><td>Card backgrounds, page backgrounds, inverted text on dark</td></tr>
+      <tr><td class="is-family-monospace">--bulma-light</td><td><span class="color-cell" style="background: var(--bulma-light);"></span></td><td>Subtle section backgrounds, table header, hero body</td></tr>
+      <tr><td class="is-family-monospace">--bulma-grey-lighter</td><td><span class="color-cell" style="background: var(--bulma-grey-lighter);"></span></td><td>Borders, dividers, input borders</td></tr>
+      <tr><td class="is-family-monospace">--bulma-grey-light</td><td><span class="color-cell" style="background: var(--bulma-grey-light);"></span></td><td>Disabled backgrounds, muted controls</td></tr>
+      <tr><td class="is-family-monospace">--bulma-grey</td><td><span class="color-cell" style="background: var(--bulma-grey);"></span></td><td>Secondary text, placeholders, timestamps</td></tr>
+      <tr><td class="is-family-monospace">--bulma-grey-dark</td><td><span class="color-cell" style="background: var(--bulma-grey-dark);"></span></td><td>Strong body text, card titles</td></tr>
+      <tr><td class="is-family-monospace">--bulma-dark</td><td><span class="color-cell" style="background: var(--bulma-dark);"></span></td><td>Navbar dark, inverted element backgrounds</td></tr>
+      <tr><td class="is-family-monospace">--bulma-black</td><td><span class="color-cell" style="background: var(--bulma-black);"></span></td><td>Primary text, headings</td></tr>
+    </tbody>
+  </table>
+
+  <script>
+    document.querySelectorAll('[data-token]').forEach(el => {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(el.dataset.token).trim();
+      el.textContent = val || '(not set)';
+    });
+  </script>
+</body>
+</html>

@@ -1,28 +1,36 @@
 {% macro render(sop) -%}
 
-<article class="card has-background-light">
+<article class="card sop-card">
     <div class="card-content">
-        <h1 class="title">
+        {% if sop.topics %}
+        <div class="tags mb-3">
+            {% for topic in sop.topics %}
+            <span class="tag is-primary is-light">{{ topic }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <h2 class="title is-5 mb-2">
             <a href="/sop/view-sop/{{ sop.sop_id }}">
                 {{ sop.title }}
             </a>
-            {% if sop.writer_names %}
-            <p class="help has-text-grey">
-                by {{ sop.writer_names|join(", ") }}
-            </p>
-            {% endif %}
-        </h1>
-        <h2 class="subtitle mt-2">
-            {{ sop.purpose }}
         </h2>
-        <p class="tags">
-            <span class="tag has-text-weight-bold">{{ sop.company }}</span>
-            {% for topic in sop.topics %}
-            <span class="tag is-dark">{{ topic }}</span>
-            {% endfor %}
+        {% if sop.purpose %}
+        <p class="text-muted mb-4">
+            {{ sop.purpose }}
         </p>
+        {% endif %}
+        <div class="is-flex is-align-items-center is-flex-wrap-wrap" style="gap: 0.5rem;">
+            <span class="tag">{{ sop.company }}</span>
+            {% if sop.writer_names %}
+            <span class="is-size-7 text-muted">by {{ sop.writer_names|join(", ") }}</span>
+            {% endif %}
+        </div>
     </div>
+    <footer class="card-footer">
+        <a href="/sop/view-sop/{{ sop.sop_id }}" class="card-footer-item">
+            Read procedure
+        </a>
+    </footer>
 </article>
-
 
 {%- endmacro %}

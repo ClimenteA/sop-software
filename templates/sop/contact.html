@@ -2,48 +2,59 @@
 
 {% block main %}
 
-<div x-data="contact_us_data">
+<section class="section">
+    <div class="container is-max-tablet">
 
-    <form @submit.prevent="sendMessageToAdmin" class="small-form box has-background-light mt-6">
-
-        <h1 class="title is-4 has-text-grey mb-6">Send a message</h1>
-
-        <div class="field">
-            <label class="label">Email</label>
-            <div class="control">
-                <input x-model="email" name="email" maxlength="50" class="input is-large" type="email" required>
-            </div>
+        <div class="mb-5">
+            <h1 class="title is-3 mb-1">Contact us</h1>
+            <p class="text-muted">Ask for a demo, a quote or a meeting. We answer by email.</p>
         </div>
 
-        <div class="field">
-            <label class="label">Your Message:</label>
-            <div class="control">
-                <textarea x-model="message" name="message" class="textarea" maxlength="3000" required>
-                </textarea>
+        <div x-data="contact_us_data" class="box p-6">
+
+            <form @submit.prevent="sendMessageToAdmin">
+
+                <div class="field">
+                    <label class="label" for="contact-email">Email</label>
+                    <div class="control has-icons-left">
+                        <input id="contact-email" x-model="email" name="email" maxlength="50" class="input is-medium"
+                            type="email" placeholder="john@company.com" required>
+                        <span class="icon is-left">
+                            <svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                                <path
+                                    d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.2l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 3.3-6.5 3.9a1 1 0 0 1-1 0L1 6.3V12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6.3z" />
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="label" for="contact-message">Your message</label>
+                    <div class="control">
+                        <textarea id="contact-message" x-model="message" name="message" class="textarea" rows="5"
+                            maxlength="3000" placeholder="Tell us what you need..." required></textarea>
+                    </div>
+                    <p class="help">Request: demo, quote, meeting or anything else.</p>
+                </div>
+
+                <button type="submit" x-bind:class="loading ? 'is-loading' : ''"
+                    class="button is-primary is-medium is-fullwidth mt-5">
+                    Send message
+                </button>
+
+            </form>
+
+            <div x-cloak x-show="messageSent == false" class="notification is-danger is-light mt-4 mb-0">
+                Message could not be sent. Please try again.
             </div>
-            <p class="help has-text-grey">
-                Request: Demo / Quote / Meeting / Other
-            </p>
+
+            <div x-cloak x-show="messageSent == true" class="notification is-success is-light mt-4 mb-0">
+                Message sent. We will get back to you by email.
+            </div>
+
         </div>
 
-        <div class="field is-grouped mt-6">
-            <div class="control">
-                <button type="submit" x-bind:class="loading ? 'is-loading' : ''" class="button is-link">Send</button>
-            </div>
-        </div>
-
-    </form>
-
-
-    <div x-cloak x-show="messageSent == false;" class="notification is-danger">
-        Message could not be sent. Please try again.
     </div>
-
-    <div x-cloak x-show="messageSent == true;" class="notification is-success">
-        Message was sent!
-    </div>
-
-</div>
-
+</section>
 
 {% endblock main %}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulma Design System — Border Radius</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma/css/bulma.css">
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bulma-white); color: var(--bulma-black); padding: 40px; }
+    .page-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .page-subtitle { font-size: 16px; color: var(--bulma-grey); margin-bottom: 40px; }
+    .section-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bulma-grey-dark); }
+    .radius-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; margin-bottom: 48px; }
+    .radius-card { text-align: center; }
+    .radius-box { width: 120px; height: 120px; background: var(--bulma-primary); opacity: 0.8; margin: 0 auto 16px; }
+    .radius-label { font-weight: 600; font-size: 14px; }
+    .radius-value { font-size: 12px; color: var(--bulma-grey); margin-top: 4px; }
+    .radius-use { font-size: 12px; color: var(--bulma-grey); margin-top: 8px; }
+    .tag-demo { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 48px; }
+    .tag-pill { padding: 8px 16px; font-size: 14px; font-weight: 600; }
+  </style>
+</head>
+<body class="is-family-sans-serif">
+  <p class="page-title">Border Radius</p>
+  <p class="page-subtitle">Bulma's radius tokens — from sharp corners to full pills.</p>
+
+  <p class="section-title">Radius Variants</p>
+  <div class="radius-grid">
+    <div class="radius-card">
+      <div class="radius-box" style="border-radius: 0;"></div>
+      <p class="radius-label">No radius</p>
+      <p class="radius-value is-family-monospace">border-radius: 0</p>
+      <p class="radius-use">Tables, strict grid layouts</p>
+    </div>
+    <div class="radius-card">
+      <div class="radius-box" style="border-radius: var(--bulma-radius-small);"></div>
+      <p class="radius-label">.has-radius</p>
+      <p class="radius-value is-family-monospace">border-radius: var(--bulma-radius-small)</p>
+      <p class="radius-use">Buttons, inputs, small elements</p>
+    </div>
+    <div class="radius-card">
+      <div class="radius-box" style="border-radius: var(--bulma-radius);"></div>
+      <p class="radius-label">Default</p>
+      <p class="radius-value is-family-monospace">border-radius: var(--bulma-radius)</p>
+      <p class="radius-use">Cards, boxes, containers</p>
+    </div>
+    <div class="radius-card">
+      <div class="radius-box" style="border-radius: 6px;"></div>
+      <p class="radius-label">Medium</p>
+      <p class="radius-value is-family-monospace">border-radius: 6px</p>
+      <p class="radius-use">Modals, panels</p>
+    </div>
+    <div class="radius-card">
+      <div class="radius-box" style="border-radius: var(--bulma-radius-rounded);"></div>
+      <p class="radius-label">.is-rounded</p>
+      <p class="radius-value is-family-monospace">border-radius: var(--bulma-radius-rounded)</p>
+      <p class="radius-use">Pill buttons, avatar circles</p>
+    </div>
+  </div>
+
+  <p class="section-title">Tag Radius Examples</p>
+  <div class="tag-demo">
+    <span class="tag is-primary">Default tag</span>
+    <span class="tag is-primary is-rounded">.is-rounded pill</span>
+    <span class="tag is-primary" style="border-radius: 0;">No radius tag</span>
+  </div>
+</body>
+</html>

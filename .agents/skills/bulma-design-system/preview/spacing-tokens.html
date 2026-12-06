@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulma Design System — Spacing Tokens</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma/css/bulma.css">
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bulma-white); color: var(--bulma-black); padding: 40px; }
+    .page-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .page-subtitle { font-size: 16px; color: var(--bulma-grey); margin-bottom: 40px; }
+    .section-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bulma-grey-dark); }
+    .spacing-table { width: 100%; border-collapse: collapse; margin-bottom: 48px; }
+    .spacing-table th { text-align: left; padding: 12px 16px; background: var(--bulma-light); font-size: 13px; font-weight: 600; border-bottom: 2px solid var(--bulma-grey-lighter); }
+    .spacing-table td { padding: 12px 16px; font-size: 14px; border-bottom: 1px solid var(--bulma-grey-lighter); }
+    .spacing-table td:first-child { font-size: 13px; font-weight: 600; }
+    .spacing-table td:nth-child(3) { font-size: 13px; color: var(--bulma-grey); }
+    .bar { background: var(--bulma-primary); height: 12px; border-radius: 2px; }
+    .direction-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 48px; }
+    .direction-card { padding: 20px; background: var(--bulma-light); border-radius: 6px; }
+    .direction-label { font-size: 12px; color: var(--bulma-grey); margin-bottom: 8px; }
+    .direction-example { padding: 12px; background: var(--bulma-white); border-radius: 4px; border: 2px dashed var(--bulma-grey-lighter); }
+    .direction-inner { background: var(--bulma-primary); opacity: 0.3; height: 40px; border-radius: var(--bulma-radius); }
+    .example-box { margin-bottom: 48px; }
+    .example-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+    .example-code { font-size: 13px; color: var(--bulma-grey-dark); background: var(--bulma-light); padding: 16px; border-radius: 6px; }
+  </style>
+</head>
+<body class="is-family-sans-serif">
+  <p class="page-title">Spacing Tokens</p>
+  <p class="page-subtitle">Bulma's standardized spacing scale — consistent margin, padding, and directional offsets.</p>
+
+  <p class="section-title">Spacing Scale (0–6)</p>
+  <table class="spacing-table">
+    <thead>
+      <tr><th>Class</th><th>Visual</th><th>Value</th><th>Pixels</th><th>Usage</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="is-family-monospace">.m-0 / .p-0</td>
+        <td><div class="bar" style="width: 0;"></div></td>
+        <td class="is-family-monospace">0</td>
+        <td>0px</td>
+        <td>Reset spacing</td>
+      </tr>
+      <tr>
+        <td class="is-family-monospace">.m-1 / .p-1</td>
+        <td><div class="bar" style="width: 16px;"></div></td>
+        <td class="is-family-monospace">0.25rem</td>
+        <td>4px</td>
+        <td>Tight inline gaps, icon padding</td>
+      </tr>
+      <tr>
+        <td class="is-family-monospace">.m-2 / .p-2</td>
+        <td><div class="bar" style="width: 32px;"></div></td>
+        <td class="is-family-monospace">0.5rem</td>
+        <td>8px</td>
+        <td>Small gaps between related items</td>
+      </tr>
+      <tr>
+        <td class="is-family-monospace">.m-3 / .p-3</td>
+        <td><div class="bar" style="width: 48px;"></div></td>
+        <td class="is-family-monospace">0.75rem</td>
+        <td>12px</td>
+        <td>Default inner padding, form fields</td>
+      </tr>
+      <tr>
+        <td class="is-family-monospace">.m-4 / .p-4</td>
+        <td><div class="bar" style="width: 64px;"></div></td>
+        <td class="is-family-monospace">1rem</td>
+        <td>16px</td>
+        <td>Standard spacing, card padding</td>
+      </tr>
+      <tr>
+        <td class="is-family-monospace">.m-5 / .p-5</td>
+        <td><div class="bar" style="width: 96px;"></div></td>
+        <td class="is-family-monospace">1.5rem</td>
+        <td>24px</td>
+        <td>Section gaps, component spacing</td>
+      </tr>
+      <tr>
+        <td class="is-family-monospace">.m-6 / .p-6</td>
+        <td><div class="bar" style="width: 192px;"></div></td>
+        <td class="is-family-monospace">3rem</td>
+        <td>48px</td>
+        <td>Section padding, large gaps</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="section-title">Directional Suffixes</p>
+  <div class="direction-grid">
+    <div class="direction-card">
+      <p class="direction-label is-family-monospace">-t (top)</p>
+      <div class="direction-example">
+        <div class="direction-inner mt-4"></div>
+      </div>
+    </div>
+    <div class="direction-card">
+      <p class="direction-label is-family-monospace">-r (right)</p>
+      <div class="direction-example">
+        <div class="direction-inner mr-4"></div>
+      </div>
+    </div>
+    <div class="direction-card">
+      <p class="direction-label is-family-monospace">-b (bottom)</p>
+      <div class="direction-example">
+        <div class="direction-inner mb-4"></div>
+      </div>
+    </div>
+    <div class="direction-card">
+      <p class="direction-label is-family-monospace">-l (left)</p>
+      <div class="direction-example">
+        <div class="direction-inner ml-4"></div>
+      </div>
+    </div>
+    <div class="direction-card">
+      <p class="direction-label is-family-monospace">-x (horizontal)</p>
+      <div class="direction-example">
+        <div class="direction-inner mx-4"></div>
+      </div>
+    </div>
+    <div class="direction-card">
+      <p class="direction-label is-family-monospace">-y (vertical)</p>
+      <div class="direction-example">
+        <div class="direction-inner my-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <p class="example-title">Examples</p>
+    <div class="example-code is-family-monospace">
+      <code>.mt-4</code> — margin-top: 1rem (16px)<br>
+      <code>.px-3</code> — padding-left + padding-right: 0.75rem (12px)<br>
+      <code>.my-5</code> — margin-top + margin-bottom: 1.5rem (24px)<br>
+      <code>.p-6</code> — padding: 3rem (48px) all sides<br>
+      <code>.ml-auto</code> — margin-left: auto (push right)
+    </div>
+  </div>
+</body>
+</html>
