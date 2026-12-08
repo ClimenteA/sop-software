@@ -1,20 +1,21 @@
-version: "3"
-
 services:
 
   app:
-    container_name: multisite-web
+    container_name: sop-web
     build: .
+    image: sop-software:local
     command: python main.py
     restart: unless-stopped
+    # Run as your host user so the bind-mounted ./data stays readable/writable
+    # on both sides. Override DOCKER_UID / DOCKER_GID in .env if yours differ.
+    user: "${DOCKER_UID:-1000}:${DOCKER_GID:-1000}"
+    # One mount for all application data: the SQLite database and uploaded
+    # files both live under /home/storage (DATA_PATH = STORAGE_PATH) and are
+    # visible on the host in ./data.
     volumes:
-      - "./app:/app/app:rw"
-      - "./templates:/app/templates:rw"
-      - "./public:/app/public:rw"
-      - "./main.py:/app/main.py:rw"
-      - "storage:/home/storage:rw"
+      - "./data:/home/storage:rw"
     ports:
-      - "${PORT}:${PORT}"
+      - "${PORT:-3000}:${PORT:-3000}"
     env_file:
       - .env
     environment:
@@ -24,7 +25,7 @@ services:
       - web
 
   proxy:
-    container_name: multisite-proxy
+    container_name: sop-proxy
     image: caddy:2-alpine
     restart: unless-stopped
     ports:
@@ -32,7 +33,7 @@ services:
       - "443:443"
     volumes:
       - ./public:/srv
-      - $PWD/Caddyfile:/etc/caddy/Caddyfile
+      - ./Caddyfile:/etc/caddy/Caddyfile
       - caddy_data:/data
       - caddy_config:/config
     env_file:
@@ -49,6 +50,5 @@ networks:
 
 
 volumes:
-  storage:
   caddy_data:
   caddy_config:

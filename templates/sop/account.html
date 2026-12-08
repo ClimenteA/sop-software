@@ -72,6 +72,14 @@
                     <li x-on:click="activeTab = 'users'" x-bind:class="activeTab == 'users' ? 'is-active': ''">
                         <a href="#tabs"><span>Users</span></a>
                     </li>
+                    <li x-on:click="activeTab = 'messages'" x-bind:class="activeTab == 'messages' ? 'is-active': ''">
+                        <a href="#tabs">
+                            <span>Messages</span>
+                            {% if messages %}
+                            <span class="tag is-danger is-rounded ml-2">{{ messages | length }}</span>
+                            {% endif %}
+                        </a>
+                    </li>
                     {% endif %}
                 </ul>
             </div>
@@ -298,6 +306,59 @@
                         </table>
                     </div>
                 </div>
+
+            </div>
+
+            <div id="messages" x-bind:class="activeTab == 'messages' ? '': 'is-hidden'">
+
+                <p class="text-muted mb-5">
+                    Messages sent through the contact form. Reply by email, then delete the message.
+                </p>
+
+                {% if messages %}
+                <div class="box">
+                    <div class="table-container">
+                        <table class="table is-fullwidth is-striped is-hoverable">
+                            <thead>
+                                <tr>
+                                    <th>From</th>
+                                    <th>Message</th>
+                                    <th>Received</th>
+                                    <th>Delete</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for m in messages %}
+                                <tr>
+                                    <td><a href="mailto:{{ m.email }}">{{ m.email }}</a></td>
+                                    <td style="white-space: pre-wrap; max-width: 60ch;">{{ m.message }}</td>
+                                    <td>{{ m.added_at | date }}</td>
+                                    <td>
+                                        <div class="buttons are-small" x-data="{confirmDelete: false}">
+                                            <button x-cloak x-show="!confirmDelete" x-on:click.prevent="confirmDelete = true;"
+                                                class="button is-small is-danger is-light">Delete</button>
+
+                                            <a x-cloak x-show="confirmDelete" href="/sop/delete-admin-message/{{ m.id }}"
+                                                class="button is-small is-danger">
+                                                Yes, delete
+                                            </a>
+
+                                            <button x-cloak x-show="confirmDelete" x-on:click.prevent="confirmDelete = false;"
+                                                class="button is-small">No, cancel</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% else %}
+                <div class="box has-text-centered py-6">
+                    <p class="title is-5 mb-2">No messages</p>
+                    <p class="text-muted">Messages sent through the contact form will show up here.</p>
+                </div>
+                {% endif %}
 
             </div>
 

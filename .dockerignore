@@ -1,4 +1,6 @@
 .git
+.github
+.agents
 .gitignore
 .venv
 venv
@@ -7,6 +9,7 @@ __pycache__
 *.py[cod]
 .pytest_cache
 .mypy_cache
+.ruff_cache
 .ruff_cache
 data
 tests

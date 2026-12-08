@@ -17,11 +17,11 @@ A webapp/software for writing SOP's (Standard Operating Procedures) which are do
 
 - `uv sync --all-groups` - create `.venv` and install dependencies;
 - `cp .env.example .env` and adjust the values;
-- `make dev` - start the app with hot reload on `http://localhost:3000`;
+- `make dev` - start the app with hot reload on `http://localhost:5000`;
 - `make test` - run the API tests;
 - `make test-e2e` - install Chromium if needed and run the Playwright browser tests;
 - `CAPTURE_SCREENSHOTS=1 make test-e2e` - also refresh the screenshots in `readmepics/`;
-- `make up` - start the app in Docker (go to `sop.softgata.localhost` in the browser);
+- `make up` - build and start the app + Caddy in Docker (open `http://sop.localhost`);
 - `make down` - shutdown docker containers;
 - `make logs` - view logs of the webapp;
 - check `Makefile` for more shortcuts.
@@ -29,7 +29,57 @@ A webapp/software for writing SOP's (Standard Operating Procedures) which are do
 The SQLite database and uploaded files live under `DATA_PATH` (`./data` by default,
 `/home/storage` in Docker). The database is created automatically on startup.
 
-On deploy make sure to update `.env` with a strong `SECRET` and update `Caddyfile.deploy`.
+
+## Docker, releases and deployment
+
+The application version lives in `pyproject.toml`. Every merge to `main` runs the
+[Release workflow](.github/workflows/release.yml), which:
+
+1. reads the version from `pyproject.toml`;
+2. skips the run when the `v<version>` tag already exists;
+3. builds the Docker image and pushes it to GitHub Container Registry as
+   `ghcr.io/climentea/sop-software:<version>` and `:latest`;
+4. creates the GitHub release and tag `v<version>`.
+
+Bump the `version` in `pyproject.toml` in the PR you want to release.
+
+### Run it locally with Docker
+
+```bash
+cp .env.example .env
+make up
+# open http://sop.localhost
+make down
+```
+
+`docker-compose.yml` builds the image locally and Caddy serves it on
+`SITE_ADDRESS` (`sop.localhost` by default). Use `make dev` instead when you want
+hot reload while developing.
+
+### Deploy on a VPS
+
+```bash
+cp .env.example .env
+# set SECRET, SITE_ADDRESS=your-domain.com, ALLOWED_ORIGINS, ...
+docker login ghcr.io   # only needed while the GHCR package is private
+make vps-up            # pulls ghcr.io/...:<version from pyproject.toml>
+make vps-logs
+make vps-down
+```
+
+`docker-compose-vps.yaml` runs the published image instead of building locally.
+`make vps-up` reads the version from `pyproject.toml` and passes it as
+`APP_VERSION`, so the VPS runs the same image that was released. Open ports 80
+and 443 so Caddy can obtain the HTTPS certificate for `SITE_ADDRESS`. To pull the
+image without logging in, make the GHCR package public in GitHub → Packages →
+package settings → Change visibility.
+
+The application keeps everything it needs in one mount: the host directory
+`./data` is mounted at `/home/storage` and holds both the SQLite database
+(`sop.db`) and the uploaded files (`storage/`). `make up` creates the folder and
+the container runs with your host UID/GID (`DOCKER_UID` / `DOCKER_GID` in `.env`,
+`1000` by default), so you can open the database with any SQLite client while the
+app is running. Backing it up means copying that one folder.
 
 
 ## What the application can do

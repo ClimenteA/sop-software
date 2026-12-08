@@ -1,5 +1,5 @@
-sop.localhost {
-	reverse_proxy app:5000
+{$SITE_ADDRESS:sop.localhost} {
+	reverse_proxy app:{$PORT:3000}
 	redir /sitemap.xml /public/sop/sitemap.xml
 	redir /robots.txt /public/sop/robots.txt
 	redir / /sop/sops
@@ -7,5 +7,4 @@ sop.localhost {
 	encode zstd gzip
 	templates
 	file_server browse
-
 }

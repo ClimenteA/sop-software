@@ -1,9 +1,10 @@
 from fastapi import APIRouter, Request, Response
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 
-from app.dependencies import SessionDep
+from app.dependencies import AdminUser, SessionDep
 from app.models import AdminMessage, MessageAdminModel
 from app.responses import CustomResponse, with_status
+from app.services import messages as messages_service
 from app.templating import render_template
 
 router = APIRouter(prefix="/sop", tags=["legal"])
@@ -20,6 +21,14 @@ async def save_message_for_admin(
 ):
     session.add(AdminMessage(**message.model_dump()))
     return with_status(CustomResponse(content="Message sent"), response)
+
+
+@router.get("/delete-admin-message/{message_id}")
+async def delete_admin_message(
+    message_id: int, user: AdminUser, session: SessionDep
+):
+    await messages_service.delete_message(session, message_id)
+    return RedirectResponse("/sop/my-account?activeTab=messages#tabs", status_code=302)
 
 
 @router.get("/about", response_class=HTMLResponse)

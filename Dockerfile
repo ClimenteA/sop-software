@@ -26,6 +26,14 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # ---------------------------------------------------------------------------
 FROM python:3.12-slim-bookworm AS runtime
 
+# Passed as a build arg by the release workflow (version from pyproject.toml).
+ARG APP_VERSION=dev
+
+LABEL org.opencontainers.image.title="SOP software" \
+      org.opencontainers.image.description="Write, monitor and improve Standard Operating Procedures" \
+      org.opencontainers.image.version="${APP_VERSION}" \
+      org.opencontainers.image.source="https://github.com/ClimenteA/sop-software"
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH="/app/.venv/bin:$PATH" \
@@ -42,5 +50,8 @@ COPY --from=builder --chown=app:app /app /app
 
 USER app
 EXPOSE 3000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+    CMD python -c "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:%s/health' % os.environ.get('PORT', '3000'))" || exit 1
 
 CMD ["python", "main.py"]

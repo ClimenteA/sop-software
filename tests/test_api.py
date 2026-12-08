@@ -1,3 +1,4 @@
+import re
 import uuid
 
 from tests.conftest import login, register, unique_email
@@ -251,6 +252,32 @@ def test_private_images_need_login(client, admin):
 
     assert login(client, admin).json()["status"] == "success"
     assert client.get(f"/sop/images/{private_image}").status_code == 200
+
+
+def test_admin_can_read_and_delete_contact_messages(client, admin):
+    marker = uuid.uuid4().hex
+    sent = client.post(
+        "/sop/contact",
+        json={"email": "visitor@example.com", "message": f"Question {marker}"},
+    ).json()
+    assert sent["status"] == "success"
+
+    page = client.get("/sop/my-account?activeTab=messages")
+    assert page.status_code == 200
+    assert marker in page.text
+
+    match = re.search(
+        rf"Question {marker}.*?/sop/delete-admin-message/(\d+)", page.text, re.DOTALL
+    )
+    assert match is not None
+
+    deleted = client.get(
+        f"/sop/delete-admin-message/{match.group(1)}", follow_redirects=False
+    )
+    assert deleted.status_code == 302
+
+    page = client.get("/sop/my-account?activeTab=messages")
+    assert marker not in page.text
 
 
 def test_logout_blacklists_the_token(client):

@@ -27,6 +27,7 @@ from app.security import (
     token_expire_date,
     verify_password,
 )
+from app.services import messages as messages_service
 from app.services import sops as sops_service
 from app.text import get_word_cloud_svg
 
@@ -271,6 +272,11 @@ async def get_account_context(
     searches = await sops_service.get_searches(session, user.tenant_id)
     count_stats = await sops_service.get_count_stats(session, user.tenant_id)
     sops_to_improve = await sops_service.get_sops_to_improve(session, user.tenant_id)
+    messages = (
+        await messages_service.get_messages(session)
+        if user.role == Role.ADMIN
+        else []
+    )
 
     search_cloud = None
     if searches:
@@ -286,6 +292,7 @@ async def get_account_context(
         "search_cloud": search_cloud,
         "count_stats": count_stats,
         "sops_to_improve": sops_to_improve,
+        "messages": messages,
         "activeTab": active_tab,
     }
 
