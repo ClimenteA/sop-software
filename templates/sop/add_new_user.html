@@ -2,86 +2,98 @@
 
 {% block main %}
 
-<div x-data="add_new_user" class="mt-6">
+<section class="section">
+    <div class="container is-max-tablet">
 
-    <form class="small-form box p-6 is-flex is-flex-direction-column is-justify-content-center has-background-light"
-        @submit.prevent="addUser">
+        <div x-data="add_new_user">
 
-        <h1 class="title is-4 has-text-grey">Add new user</h1>
-        <p>
-            Insert email of the user you want to add and you will receive an invite link.<br>
-            The invite link will be valid for 30 days or until is used.<br>
-            Send the invite link received via email/slack/teams/other.
-        </p>
+            <form class="box p-6" @submit.prevent="addUser">
 
+                <div class="mb-5">
+                    <h1 class="title is-3 mb-1">Add a new user</h1>
+                    <p class="text-muted">
+                        Enter the email of the person you want to invite. You will get an invite link, valid for 30
+                        days or until it is used. Send it via email, Slack, Teams or any other channel.
+                    </p>
+                </div>
 
-        <div class="field mt-6">
-            <label class="label">Email</label>
-            <div class="control">
-                <input x-model="email" class="input is-large is-responsive" type="email" placeholder="john@company.com"
-                    required>
-            </div>
-        </div>
+                <div class="field">
+                    <label class="label" for="invite-email">Email</label>
+                    <div class="control has-icons-left">
+                        <input id="invite-email" x-model="email" class="input is-medium" type="email"
+                            placeholder="john@company.com" required>
+                        <span class="icon is-left">
+                            <svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                                <path
+                                    d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.2l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 3.3-6.5 3.9a1 1 0 0 1-1 0L1 6.3V12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6.3z" />
+                            </svg>
+                        </span>
+                    </div>
+                </div>
 
-        <div class="control is-flex is-flex-direction-column mt-4">
+                <div class="field mt-5">
+                    <span class="label">Role</span>
 
-            <label class="radio ml-2 mb-4">
-                <input type="radio" value="Reader" x-model="role" x-bind:checked="role">
-                Regular User (Reader)
-                <p class="help has-text-grey">They can read public and private SOP's</p>
-            </label>
+                    <label class="box is-flex is-align-items-flex-start mb-3" style="cursor: pointer;">
+                        <input class="mr-3 mt-1" type="radio" value="Reader" x-model="role" x-bind:checked="role">
+                        <span>
+                            <span class="has-text-weight-semibold">Reader</span>
+                            <span class="tag is-light ml-2">Regular user</span>
+                            <p class="help">Can read public and private SOPs.</p>
+                        </span>
+                    </label>
 
-            <label class="radio mb-4">
-                <input type="radio" value="SME" x-model="role">
-                Subject Matter Expert (SME)
-                <p class="help has-text-grey">They can read and write SOP's</p>
-            </label>
+                    <label class="box is-flex is-align-items-flex-start mb-3" style="cursor: pointer;">
+                        <input class="mr-3 mt-1" type="radio" value="SME" x-model="role">
+                        <span>
+                            <span class="has-text-weight-semibold">SME</span>
+                            <span class="tag is-light ml-2">Subject matter expert</span>
+                            <p class="help">Can read and write SOPs.</p>
+                        </span>
+                    </label>
 
-            <label class="radio mb-4">
-                <input type="radio" value="Admin" x-model="role">
-                Admin
-                <p class="help has-text-grey">They can read/write SOP's and add new users</p>
-            </label>
+                    <label class="box is-flex is-align-items-flex-start mb-0" style="cursor: pointer;">
+                        <input class="mr-3 mt-1" type="radio" value="Admin" x-model="role">
+                        <span>
+                            <span class="has-text-weight-semibold">Admin</span>
+                            <span class="tag is-light ml-2">Workspace manager</span>
+                            <p class="help">Can read and write SOPs, and manage users.</p>
+                        </span>
+                    </label>
+                </div>
 
-        </div>
+                <button type="submit" x-bind:class="loading ? 'is-loading' : ''"
+                    class="button is-primary is-medium is-fullwidth mt-6">
+                    Get <strong class="mx-1" x-text="role"></strong> invite link
+                </button>
+                <p class="help has-text-centered mt-2">The link is copied to your clipboard automatically.</p>
 
-        <button type="submit" class="button is-link is-large is-responsive mt-6">
-            Get invite <strong class="mx-1" x-text="role"></strong> link
-        </button>
-        <p class="help has-text-grey is-pulled-right">Link will be automatically copied to clipboard</p>
+            </form>
 
-    </form>
-
-    <section class="section">
-        <ul>
             <template x-for="invited in invitedList">
-                <li x-data="{linkCopied: false}"
+                <div x-data="{linkCopied: false}"
                     x-on:click="navigator.clipboard.writeText(invited.url); linkCopied = true; setTimeout(() => {linkCopied = false;}, 4000);"
-                    class="box has-background-light is-flex is-justify-content-space-between is-align-items-center is-unselectable is-clickable">
+                    class="notification is-primary is-light is-flex is-justify-content-space-between is-align-items-center is-unselectable is-clickable mt-4 mb-0">
 
-                    <strong x-cloak x-show="linkCopied" class="py-3 has-text-success">
-                        Invite Link copied to clipboard! Send the link via email or message.
-                    </strong>
-
-                    <div x-cloak x-show="!linkCopied">
+                    <div>
                         <strong x-text="invited.role"></strong>
                         <span x-text="': ' + invited.email"></span>
-                        <p class="help has-text-grey">Click to copy link</p>
+
+                        <p x-cloak x-show="linkCopied" class="is-size-7 has-text-weight-semibold mt-1">
+                            Invite link copied. Send it to your teammate.
+                        </p>
+                        <p x-cloak x-show="!linkCopied" class="is-size-7 mt-1">Click to copy the invite link</p>
                     </div>
 
-                    <button x-on:click="invitedList = invitedList.filter(el => el.email != invited.email)"
-                        class="delete is-medium"></button>
+                    <button x-on:click.stop="invitedList = invitedList.filter(el => el.email != invited.email)"
+                        class="delete is-medium" aria-label="Remove invite"></button>
 
-                </li>
+                </div>
             </template>
-        </ul>
-    </section>
 
-</div>
+        </div>
 
-
-
-
-
+    </div>
+</section>
 
 {% endblock main %}

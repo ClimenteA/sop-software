@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Bulma Design System — Brand Assets</title>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bulma/css/bulma.css"
+        />
+        <link rel="stylesheet" href="../colors_and_type.css" />
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            .page-title {
+                font-size: 28px;
+                font-weight: 700;
+                margin-bottom: 8px;
+            }
+            .page-subtitle {
+                font-size: 16px;
+                color: var(--bulma-grey);
+                margin-bottom: 40px;
+            }
+            .section-title {
+                font-size: 18px;
+                font-weight: 600;
+                margin-bottom: 16px;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                color: var(--bulma-grey-dark);
+            }
+            .demo-section {
+                margin-bottom: 48px;
+            }
+            .brand-logo {
+                display: inline-flex;
+                align-items: center;
+                gap: 12px;
+                padding: 24px 32px;
+                border-radius: var(--bulma-radius);
+                margin: 8px 12px 8px 0;
+            }
+            .logo-text {
+                font-size: 32px;
+                font-weight: 700;
+                letter-spacing: -0.02em;
+            }
+            .logo-icon {
+                width: 48px;
+                height: 48px;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .logo-icon-text {
+                font-weight: 700;
+                font-size: 24px;
+            }
+            .hero-banner {
+                padding: 48px;
+                border-radius: var(--bulma-radius);
+                margin-bottom: 24px;
+            }
+            .color-palette-row {
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+                margin-bottom: 16px;
+            }
+            .palette-chip {
+                width: 64px;
+                height: 64px;
+                border-radius: var(--bulma-radius);
+                position: relative;
+            }
+            .palette-chip-label {
+                position: absolute;
+                bottom: -20px;
+                left: 0;
+                font-size: 11px;
+                white-space: nowrap;
+            }
+            .type-sample {
+                padding: 20px;
+                background: var(--bulma-light);
+                border-radius: var(--bulma-radius);
+                margin-bottom: 12px;
+            }
+            .type-label {
+                font-size: 12px;
+                color: var(--bulma-grey);
+                margin-bottom: 8px;
+            }
+            .monospace-block {
+                font-size: 14px;
+                background: var(--bulma-black);
+                color: var(--bulma-primary);
+                padding: 16px;
+                border-radius: var(--bulma-radius-small);
+            }
+        </style>
+    </head>
+    <body class="is-family-sans-serif">
+        <p class="page-title">Brand Assets</p>
+        <p class="page-subtitle">
+            Bulma's visual identity — logo, color system, typography, and
+            component language.
+        </p>
+
+        <p class="section-title">Logo &amp; Wordmark</p>
+        <div class="demo-section">
+            <div class="brand-logo is-primary">
+                <div
+                    class="logo-icon"
+                    style="background: var(--bulma-white); opacity: 0.2"
+                >
+                    <span
+                        class="logo-icon-text"
+                        style="color: var(--bulma-primary)"
+                        >B</span
+                    >
+                </div>
+                <span class="logo-text" style="color: var(--bulma-white)"
+                    >Bulma</span
+                >
+            </div>
+            <div class="brand-logo is-dark">
+                <div
+                    class="logo-icon"
+                    style="background: var(--bulma-white); opacity: 0.15"
+                >
+                    <span
+                        class="logo-icon-text"
+                        style="color: var(--bulma-dark)"
+                        >B</span
+                    >
+                </div>
+                <span class="logo-text" style="color: var(--bulma-white)"
+                    >Bulma</span
+                >
+            </div>
+            <div
+                class="brand-logo"
+                style="
+                    background: var(--bulma-white);
+                    border: 2px solid var(--bulma-grey-lighter);
+                "
+            >
+                <div class="logo-icon is-primary">
+                    <span
+                        class="logo-icon-text"
+                        style="color: var(--bulma-white)"
+                        >B</span
+                    >
+                </div>
+                <span class="logo-text" style="color: var(--bulma-black)"
+                    >Bulma</span
+                >
+            </div>
+        </div>
+
+        <p class="section-title">Hero Banner Examples</p>
+        <div class="demo-section">
+            <div
+                class="hero-banner is-primary"
+                style="color: var(--bulma-white)"
+            >
+                <p
+                    style="
+                        font-size: 36px;
+                        font-weight: 700;
+                        margin-bottom: 8px;
+                    "
+                >
+                    The modern CSS framework
+                </p>
+                <p style="font-size: 18px; opacity: 0.9">
+                    Flexbox-based · Class-driven · Mobile-first
+                </p>
+            </div>
+            <div class="hero-banner is-dark" style="color: var(--bulma-white)">
+                <p
+                    style="
+                        font-size: 28px;
+                        font-weight: 700;
+                        margin-bottom: 8px;
+                    "
+                >
+                    Dark theme hero
+                </p>
+                <p style="font-size: 16px; opacity: 0.8">
+                    Use .hero.is-dark for dark backgrounds
+                </p>
+            </div>
+            <div class="hero-banner is-light" style="color: var(--bulma-black)">
+                <p
+                    style="
+                        font-size: 28px;
+                        font-weight: 700;
+                        margin-bottom: 8px;
+                    "
+                >
+                    Light theme hero
+                </p>
+                <p style="font-size: 16px; color: var(--bulma-grey)">
+                    Use .hero.is-light for subtle backgrounds
+                </p>
+            </div>
+        </div>
+
+        <p class="section-title">Color Palette</p>
+        <div class="demo-section">
+            <p
+                style="
+                    font-size: 14px;
+                    color: var(--bulma-grey);
+                    margin-bottom: 16px;
+                "
+            >
+                Brand colors — all values derived from the loaded Bulma theme
+            </p>
+            <div class="color-palette-row">
+                <div
+                    class="palette-chip is-primary"
+                    style="margin-bottom: 28px"
+                >
+                    <span class="palette-chip-label is-family-monospace"
+                        >primary</span
+                    >
+                </div>
+                <div class="palette-chip is-info" style="margin-bottom: 28px">
+                    <span class="palette-chip-label is-family-monospace"
+                        >info</span
+                    >
+                </div>
+                <div
+                    class="palette-chip is-success"
+                    style="margin-bottom: 28px"
+                >
+                    <span class="palette-chip-label is-family-monospace"
+                        >success</span
+                    >
+                </div>
+                <div
+                    class="palette-chip is-warning"
+                    style="margin-bottom: 28px"
+                >
+                    <span class="palette-chip-label is-family-monospace"
+                        >warning</span
+                    >
+                </div>
+                <div class="palette-chip is-danger" style="margin-bottom: 28px">
+                    <span class="palette-chip-label is-family-monospace"
+                        >danger</span
+                    >
+                </div>
+            </div>
+            <div class="color-palette-row" style="margin-top: 32px">
+                <div
+                    class="palette-chip"
+                    style="
+                        background: var(--bulma-white);
+                        border: 1px solid var(--bulma-grey-lighter);
+                        margin-bottom: 28px;
+                    "
+                >
+                    <span class="palette-chip-label is-family-monospace"
+                        >white</span
+                    >
+                </div>
+                <div
+                    class="palette-chip"
+                    style="background: var(--bulma-light); margin-bottom: 28px"
+                >
+                    <span class="palette-chip-label is-family-monospace"
+                        >light</span
+                    >
+                </div>
+                <div
+                    class="palette-chip"
+                    style="
+                        background: var(--bulma-grey-lighter);
+                        margin-bottom: 28px;
+                    "
+                >
+                    <span class="palette-chip-label is-family-monospace"
+                        >grey-lighter</span
+                    >
+                </div>
+                <div
+                    class="palette-chip"
+                    style="
+                        background: var(--bulma-grey-light);
+                        margin-bottom: 28px;
+                    "
+                >
+                    <span class="palette-chip-label is-family-monospace"
+                        >grey-light</span
+                    >
+                </div>
+                <div
+                    class="palette-chip"
+                    style="background: var(--bulma-grey); margin-bottom: 28px"
+                >
+                    <span class="palette-chip-label is-family-monospace"
+                        >grey</span
+                    >
+                </div>
+                <div
+                    class="palette-chip"
+                    style="
+                        background: var(--bulma-grey-dark);
+                        margin-bottom: 28px;
+                    "
+                >
+                    <span class="palette-chip-label is-family-monospace"
+                        >grey-dark</span
+                    >
+                </div>
+                <div
+                    class="palette-chip"
+                    style="background: var(--bulma-dark); margin-bottom: 28px"
+                >
+                    <span class="palette-chip-label is-family-monospace"
+                        >dark</span
+                    >
+                </div>
+                <div
+                    class="palette-chip"
+                    style="background: var(--bulma-black); margin-bottom: 28px"
+                >
+                    <span class="palette-chip-label is-family-monospace"
+                        >black</span
+                    >
+                </div>
+            </div>
+        </div>
+
+        <p class="section-title">Typography Identity</p>
+        <div class="demo-section">
+            <div class="type-sample">
+                <p class="type-label is-family-monospace">
+                    System font stack — derived from --bulma-family-sans-serif
+                </p>
+                <p style="font-size: 36px; font-weight: 700">
+                    The quick brown fox jumps over the lazy dog
+                </p>
+            </div>
+            <div class="type-sample">
+                <p class="type-label is-family-monospace">
+                    Body text — 16px default, system sans-serif
+                </p>
+                <p style="font-size: var(--bulma-size-5)">
+                    Bulma uses a system font stack for maximum compatibility and
+                    performance. No web font downloads required — the OS renders
+                    text in its native typeface for a familiar,
+                    platform-appropriate look.
+                </p>
+            </div>
+            <div class="type-sample">
+                <p class="type-label is-family-monospace">
+                    Monospace — for code, data, and technical content
+                </p>
+                <p class="monospace-block is-family-monospace">
+                    .button.is-primary { background-color: var(--bulma-primary);
+                    }
+                </p>
+            </div>
+        </div>
+    </body>
+</html>

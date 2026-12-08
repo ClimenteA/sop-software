@@ -2,38 +2,76 @@
 
 {% block main %}
 
-<div x-data="login_data" class="mt-6">
+<section class="section py-5">
+    <div class="container is-max-desktop">
 
-    <form id="login"
-        class="small-form box p-6 is-flex is-flex-direction-column is-justify-content-center has-background-light"
-        @submit.prevent="login">
+        <div x-data="login_data" class="box p-0 overflow-hidden">
+            <div class="columns is-gapless">
 
-        <h1 class="title is-4 has-text-grey mb-6">Login</h1>
+                <div class="column is-half-desktop">
+                    <div class="auth-panel">
 
-        <div class="field">
-            <label class="label">Email</label>
-            <div class="control">
-                <input x-model="email" name="email" class="input is-large" type="email" placeholder="john@company.com">
+                    <div class="mb-5">
+                        <h1 class="title is-3 mb-1">Welcome back</h1>
+                        <p class="text-muted">Log in to your SOP workspace.</p>
+                    </div>
+
+                    <form id="login" @submit.prevent="login">
+
+                        <div class="field">
+                            <label class="label" for="login-email">Email</label>
+                            <div class="control has-icons-left">
+                                <input id="login-email" x-model="email" name="email" class="input is-medium" type="email"
+                                    placeholder="john@company.com" autocomplete="email" required>
+                                <span class="icon is-left">
+                                    <svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                                        <path
+                                            d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.2l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 3.3-6.5 3.9a1 1 0 0 1-1 0L1 6.3V12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6.3z" />
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="login-password">Password</label>
+                            <div class="control has-icons-left">
+                                <input id="login-password" x-model="password" name="password" class="input is-medium"
+                                    type="password" placeholder="Your password" autocomplete="current-password"
+                                    required>
+                                <span class="icon is-left">
+                                    <svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                                        <path
+                                            d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-.5V4.5A3.5 3.5 0 0 0 8 1zM6 4.5a2 2 0 1 1 4 0V6H6V4.5zM4 7h8a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" />
+                                    </svg>
+                                </span>
+                            </div>
+                            <p x-cloak x-show="invalidcreds" class="help is-danger">Incorrect email or password</p>
+                        </div>
+
+                        <button type="submit" x-bind:class="loading ? 'is-loading' : ''"
+                            class="button is-primary is-medium is-fullwidth mt-5">
+                            Login
+                        </button>
+
+                        <p x-cloak x-show="errorMessage" x-text="errorMessage" class="help is-danger mt-2"></p>
+
+                        <p class="has-text-centered is-size-7 mt-5 mb-0">
+                            New here?
+                            <a href="/sop/register">Create an account</a>
+                        </p>
+
+                    </form>
+
+                    </div>
+                </div>
+
+                <div class="column is-half-desktop is-hidden-touch p-0 auth-art auth-art-login" role="img"
+                    aria-label="Team members sharing knowledge around a table"></div>
+
             </div>
-            <p x-cloak x-show="invalidcreds" class="help is-danger">Incorect email or password</p>
         </div>
 
-        <div class="field">
-            <label class="label">Password</label>
-            <div class="control">
-                <input x-model="password" name="password" class="input is-large" type="password" placeholder="******">
-            </div>
-            <p x-cloak x-show="invalidcreds" class="help is-danger">Incorect email or password</p>
-        </div>
-
-        <button type="submit" x-bind:class="loading ? 'is-loading' : ''" class="button is-link is-large mt-4">
-            Login
-        </button>
-
-        <a class="mt-4 is-align-self-flex-end" href="/sop/register">I don't have an account</a>
-    </form>
-
-</div>
-
+    </div>
+</section>
 
 {% endblock main %}

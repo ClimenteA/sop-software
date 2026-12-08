@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulma Design System — Tables</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma/css/bulma.css">
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bulma-white); color: var(--bulma-black); padding: 40px; }
+    .page-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .page-subtitle { font-size: 16px; color: var(--bulma-grey); margin-bottom: 40px; }
+    .section-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bulma-grey-dark); }
+    .demo-section { margin-bottom: 48px; }
+    .table-note { font-size: 13px; color: var(--bulma-grey); margin-bottom: 12px; }
+  </style>
+</head>
+<body class="is-family-sans-serif">
+  <p class="page-title">Tables</p>
+  <p class="page-subtitle">Bulma's table component — striped, hoverable, bordered, and full-width variants.</p>
+
+  <p class="section-title">Default Table</p>
+  <div class="demo-section">
+    <table class="table is-fullwidth">
+      <thead>
+        <tr><th>Name</th><th>Role</th><th>Status</th><th>Joined</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Jeremy Thomas</td><td>Admin</td><td><span class="tag is-success">Active</span></td><td>Jan 2024</td></tr>
+        <tr><td>John Doe</td><td>Editor</td><td><span class="tag is-success">Active</span></td><td>Mar 2024</td></tr>
+        <tr><td>Jane Smith</td><td>Viewer</td><td><span class="tag is-warning">Pending</span></td><td>May 2024</td></tr>
+        <tr><td>Bob Wilson</td><td>Editor</td><td><span class="tag is-danger">Inactive</span></td><td>Jun 2024</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-title">Striped + Hoverable</p>
+  <p class="table-note">.is-striped .is-hoverable — alternating row backgrounds + hover highlight</p>
+  <div class="demo-section">
+    <table class="table is-fullwidth is-striped is-hoverable">
+      <thead>
+        <tr><th>Component</th><th>Class</th><th>Category</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Button</td><td><code>.button</code></td><td>Action</td><td><span class="tag is-success">Stable</span></td></tr>
+        <tr><td>Card</td><td><code>.card</code></td><td>Container</td><td><span class="tag is-success">Stable</span></td></tr>
+        <tr><td>Input</td><td><code>.input</code></td><td>Form</td><td><span class="tag is-success">Stable</span></td></tr>
+        <tr><td>Modal</td><td><code>.modal</code></td><td>Overlay</td><td><span class="tag is-info">Beta</span></td></tr>
+        <tr><td>Tabs</td><td><code>.tabs</code></td><td>Navigation</td><td><span class="tag is-success">Stable</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-title">Bordered</p>
+  <p class="table-note">.is-bordered — cell borders on all sides</p>
+  <div class="demo-section">
+    <table class="table is-fullwidth is-bordered">
+      <thead>
+        <tr><th>Token</th><th>Computed Value</th><th>Usage</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>--bulma-primary</code></td><td class="token-value" data-token="--bulma-primary"></td><td>Main CTA, active states</td></tr>
+        <tr><td><code>--bulma-info</code></td><td class="token-value" data-token="--bulma-info"></td><td>Informational elements</td></tr>
+        <tr><td><code>--bulma-success</code></td><td class="token-value" data-token="--bulma-success"></td><td>Success states</td></tr>
+        <tr><td><code>--bulma-warning</code></td><td class="token-value" data-token="--bulma-warning"></td><td>Warning states</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-title">Small + Narrow</p>
+  <p class="table-note">.is-small .is-narrow — compact density for data-dense views</p>
+  <div class="demo-section">
+    <table class="table is-fullwidth is-small is-narrow is-hoverable">
+      <thead>
+        <tr><th>ID</th><th>Name</th><th>Token Reference</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>001</code></td><td>Primary Color</td><td class="token-value" data-token="--bulma-primary"></td></tr>
+        <tr><td><code>002</code></td><td>Info Color</td><td class="token-value" data-token="--bulma-info"></td></tr>
+        <tr><td><code>003</code></td><td>Success Color</td><td class="token-value" data-token="--bulma-success"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-token]').forEach(el => {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(el.dataset.token).trim();
+      el.textContent = val || '(not set)';
+    });
+  </script>
+</body>
+</html>

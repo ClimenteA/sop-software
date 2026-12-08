@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulma Design System — Cards</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma/css/bulma.css">
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bulma-light); color: var(--bulma-black); padding: 40px; }
+    .page-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .page-subtitle { font-size: 16px; color: var(--bulma-grey); margin-bottom: 40px; }
+    .section-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bulma-grey-dark); }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; margin-bottom: 48px; }
+    .demo-section { margin-bottom: 48px; }
+  </style>
+</head>
+<body class="is-family-sans-serif">
+  <p class="page-title">Cards</p>
+  <p class="page-subtitle">Bulma's card component — content containers with header, image, and footer slots.</p>
+
+  <p class="section-title">Basic Card</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-content">
+        <p class="title is-4">Card Title</p>
+        <p class="subtitle is-6">@subtitle</p>
+        <div class="content">
+          This is a basic card with a title, subtitle, and content area. Cards are the primary container for grouped content in Bulma.
+        </div>
+      </div>
+      <footer class="card-footer">
+        <a class="card-footer-item">Save</a>
+        <a class="card-footer-item">Edit</a>
+        <a class="card-footer-item" style="color: var(--bulma-danger);">Delete</a>
+      </footer>
+    </div>
+
+    <div class="card">
+      <div class="card-image">
+        <figure class="image is-4by3" style="background: var(--bulma-grey-lighter); display: flex; align-items: center; justify-content: center;">
+          <span style="color: var(--bulma-grey);">Image placeholder</span>
+        </figure>
+      </div>
+      <div class="card-content">
+        <p class="title is-5">Card with Image</p>
+        <p class="subtitle is-6">Visual content card</p>
+        <div class="content">
+          A card with an image header. The image sits above the content and respects aspect ratios.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-title">Card with Media</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-content">
+        <div class="media">
+          <div class="media-left">
+            <figure class="image is-48x48" style="background: var(--bulma-primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <span style="color: var(--bulma-primary);" class="has-text-weight-bold">JT</span>
+            </figure>
+          </div>
+          <div class="media-content">
+            <p class="title is-5">Jeremy Thomas</p>
+            <p class="subtitle is-6">@jgthms</p>
+          </div>
+        </div>
+        <div class="content">
+          Bulma is a modern CSS framework based on Flexbox. It provides a clean, semantic, and modular approach to building web interfaces.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-content">
+        <div class="media">
+          <div class="media-left">
+            <figure class="image is-48x48" style="background: var(--bulma-info-light); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <span style="color: var(--bulma-info);" class="has-text-weight-bold">DS</span>
+            </figure>
+          </div>
+          <div class="media-content">
+            <p class="title is-5">Design System</p>
+            <p class="subtitle is-6">Bulma tokens &amp; components</p>
+          </div>
+        </div>
+        <div class="content">
+          A comprehensive design system built on Bulma's class-based architecture with reusable tokens, patterns, and component specifications.
+        </div>
+      </div>
+      <footer class="card-footer">
+        <a class="card-footer-item" style="color: var(--bulma-info);">View Details</a>
+        <a class="card-footer-item">Dismiss</a>
+      </footer>
+    </div>
+  </div>
+
+  <p class="section-title">Notification Cards</p>
+  <div style="max-width: 560px; margin-bottom: 48px;">
+    <div class="notification is-primary is-light" style="margin-bottom: 16px;">
+      <button class="delete"></button>
+      <p><strong>Primary notification</strong> — A lightweight alert card using Bulma's notification component.</p>
+    </div>
+    <div class="notification is-success is-light" style="margin-bottom: 16px;">
+      <button class="delete"></button>
+      <p><strong>Success</strong> — Operation completed successfully.</p>
+    </div>
+    <div class="notification is-warning is-light" style="margin-bottom: 16px;">
+      <button class="delete"></button>
+      <p><strong>Warning</strong> — Your trial expires in 3 days.</p>
+    </div>
+    <div class="notification is-danger is-light">
+      <button class="delete"></button>
+      <p><strong>Danger</strong> — Unable to save changes. Please try again.</p>
+    </div>
+  </div>
+</body>
+</html>

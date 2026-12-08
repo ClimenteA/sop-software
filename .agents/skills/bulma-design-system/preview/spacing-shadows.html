@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulma Design System — Shadows</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma/css/bulma.css">
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bulma-light); color: var(--bulma-black); padding: 40px; }
+    .page-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .page-subtitle { font-size: 16px; color: var(--bulma-grey); margin-bottom: 40px; }
+    .section-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bulma-grey-dark); }
+    .shadow-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 32px; margin-bottom: 48px; }
+    .shadow-card { background: var(--bulma-white); padding: 32px; border-radius: var(--bulma-radius); }
+    .shadow-label { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+    .shadow-desc { font-size: 13px; color: var(--bulma-grey); margin-bottom: 16px; }
+    .shadow-code { font-size: 12px; color: var(--bulma-grey-dark); background: var(--bulma-light); padding: 12px; border-radius: var(--bulma-radius-small); }
+    .interactive-demo { margin-bottom: 48px; }
+    .demo-box { display: inline-block; padding: 24px 40px; background: var(--bulma-white); border-radius: var(--bulma-radius); transition: box-shadow 0.25s ease, transform 0.25s ease; cursor: pointer; margin: 8px; }
+    .demo-label { font-size: 13px; color: var(--bulma-grey); margin-top: 12px; }
+  </style>
+</head>
+<body class="is-family-sans-serif">
+  <p class="page-title">Shadows</p>
+  <p class="page-subtitle">Bulma's shadow tokens for elevation, depth, and interactive feedback.</p>
+
+  <p class="section-title">Shadow Tokens</p>
+  <div class="shadow-grid">
+    <div class="shadow-card">
+      <p class="shadow-label">.has-shadow</p>
+      <p class="shadow-desc">Default elevation for cards, boxes, and containers.</p>
+      <div class="shadow-code is-family-monospace">box-shadow: var(--bulma-shadow);</div>
+    </div>
+    <div class="shadow-card">
+      <p class="shadow-label">Hover State</p>
+      <p class="shadow-desc">Elevated shadow on hover for interactive feedback.</p>
+      <div class="shadow-code is-family-monospace">box-shadow: var(--bulma-shadow-hover);</div>
+    </div>
+    <div class="shadow-card">
+      <p class="shadow-label">No Shadow</p>
+      <p class="shadow-desc">Flat state — no shadow, used for inline elements and flush layouts.</p>
+      <div class="shadow-code is-family-monospace">box-shadow: none;</div>
+    </div>
+  </div>
+
+  <p class="section-title">Interactive Demo</p>
+  <p class="demo-label">Hover over the cards below to see the shadow transition:</p>
+  <div class="interactive-demo" style="margin-top: 16px;">
+    <div class="demo-box has-shadow">
+      <p style="font-weight: 600;">Default shadow</p>
+      <p style="font-size: 13px; color: var(--bulma-grey); margin-top: 4px;">Hover me</p>
+    </div>
+    <div class="demo-box" style="box-shadow: var(--bulma-shadow-hover);">
+      <p style="font-weight: 600;">Hover shadow</p>
+      <p style="font-size: 13px; color: var(--bulma-grey); margin-top: 4px;">Already elevated</p>
+    </div>
+    <div class="demo-box" style="box-shadow: none; border: 1px solid var(--bulma-grey-lighter);">
+      <p style="font-weight: 600;">No shadow</p>
+      <p style="font-size: 13px; color: var(--bulma-grey); margin-top: 4px;">Flat state</p>
+    </div>
+  </div>
+
+  <script>
+    // Display computed shadow values from the live theme
+    document.querySelectorAll('.shadow-code').forEach(el => {
+      const prop = el.textContent.match(/var\((--[^)]+)\)/);
+      if (prop) {
+        const val = getComputedStyle(document.documentElement).getPropertyValue(prop[1]).trim();
+        el.textContent = 'box-shadow: ' + (val || prop[0]) + ';';
+      }
+    });
+  </script>
+</body>
+</html>

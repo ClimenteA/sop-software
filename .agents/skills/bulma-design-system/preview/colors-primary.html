@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulma Design System — Primary Colors</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma/css/bulma.css">
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bulma-white); color: var(--bulma-black); padding: 40px; }
+    .page-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .page-subtitle { font-size: 16px; color: var(--bulma-grey); margin-bottom: 40px; }
+    .section-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bulma-grey-dark); }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; margin-bottom: 48px; }
+    .swatch { border-radius: 8px; overflow: hidden; box-shadow: var(--bulma-shadow); }
+    .swatch-color { height: 120px; }
+    .swatch-info { padding: 16px; background: var(--bulma-white); }
+    .swatch-name { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+    .swatch-hex { font-size: 13px; color: var(--bulma-grey); }
+    .swatch-usage { font-size: 12px; color: var(--bulma-grey); margin-top: 6px; }
+    .state-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 48px; }
+    .state-card { border-radius: 8px; padding: 20px; display: flex; align-items: center; gap: 16px; }
+    .state-dot { width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0; }
+    .state-label { font-weight: 600; font-size: 15px; }
+    .state-modifier { font-size: 12px; }
+    .variant-row { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+    .variant-pill { padding: 8px 20px; border-radius: 4px; font-weight: 600; font-size: 14px; }
+    .variant-label { font-size: 13px; color: var(--bulma-grey); min-width: 80px; }
+  </style>
+</head>
+<body class="is-family-sans-serif">
+  <p class="page-title">Primary Colors</p>
+  <p class="page-subtitle">Bulma's semantic color system — all values derived from the loaded theme.</p>
+
+  <p class="section-title">Brand Palette</p>
+  <div class="swatch-grid" id="brand-swatches">
+    <div class="swatch">
+      <div class="swatch-color" style="background: var(--bulma-primary);"></div>
+      <div class="swatch-info">
+        <p class="swatch-name">Primary</p>
+        <p class="swatch-hex is-family-monospace" data-token="--bulma-primary"></p>
+        <p class="swatch-usage">Main CTA, active states, links</p>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: var(--bulma-info);"></div>
+      <div class="swatch-info">
+        <p class="swatch-name">Info</p>
+        <p class="swatch-hex is-family-monospace" data-token="--bulma-info"></p>
+        <p class="swatch-usage">Informational elements, help</p>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: var(--bulma-success);"></div>
+      <div class="swatch-info">
+        <p class="swatch-name">Success</p>
+        <p class="swatch-hex is-family-monospace" data-token="--bulma-success"></p>
+        <p class="swatch-usage">Valid states, positive actions</p>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: var(--bulma-warning);"></div>
+      <div class="swatch-info">
+        <p class="swatch-name">Warning</p>
+        <p class="swatch-hex is-family-monospace" data-token="--bulma-warning"></p>
+        <p class="swatch-usage">Caution, attention needed</p>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: var(--bulma-danger);"></div>
+      <div class="swatch-info">
+        <p class="swatch-name">Danger</p>
+        <p class="swatch-hex is-family-monospace" data-token="--bulma-danger"></p>
+        <p class="swatch-usage">Errors, destructive actions</p>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: var(--bulma-link);"></div>
+      <div class="swatch-info">
+        <p class="swatch-name">Link</p>
+        <p class="swatch-hex is-family-monospace" data-token="--bulma-link"></p>
+        <p class="swatch-usage">Text links, clickable text</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-title">Semantic State Modifiers</p>
+  <div class="state-grid">
+    <div class="state-card is-primary">
+      <div class="state-dot is-primary" style="opacity: 0.3;"></div>
+      <div><p class="state-label" style="color: var(--bulma-white);">is-primary</p><p class="state-modifier is-family-monospace" style="color: var(--bulma-white); opacity: 0.7;">Turquoise · White text</p></div>
+    </div>
+    <div class="state-card is-info">
+      <div class="state-dot is-info" style="opacity: 0.3;"></div>
+      <div><p class="state-label" style="color: var(--bulma-white);">is-info</p><p class="state-modifier is-family-monospace" style="color: var(--bulma-white); opacity: 0.7;">Blue · White text</p></div>
+    </div>
+    <div class="state-card is-success">
+      <div class="state-dot is-success" style="opacity: 0.3;"></div>
+      <div><p class="state-label" style="color: var(--bulma-white);">is-success</p><p class="state-modifier is-family-monospace" style="color: var(--bulma-white); opacity: 0.7;">Green · White text</p></div>
+    </div>
+    <div class="state-card is-warning">
+      <div class="state-dot is-warning" style="opacity: 0.15;"></div>
+      <div><p class="state-label" style="color: var(--bulma-black);">is-warning</p><p class="state-modifier is-family-monospace" style="color: var(--bulma-grey-dark);">Yellow · Black text</p></div>
+    </div>
+    <div class="state-card is-danger">
+      <div class="state-dot is-danger" style="opacity: 0.3;"></div>
+      <div><p class="state-label" style="color: var(--bulma-white);">is-danger</p><p class="state-modifier is-family-monospace" style="color: var(--bulma-white); opacity: 0.7;">Red · White text</p></div>
+    </div>
+  </div>
+
+  <p class="section-title">Inverted &amp; Light Variants</p>
+  <div style="margin-bottom: 16px;">
+    <div class="variant-row">
+      <span class="variant-label">Default</span>
+      <span class="tag is-primary">Primary</span>
+      <span class="tag is-info">Info</span>
+      <span class="tag is-success">Success</span>
+    </div>
+    <div class="variant-row">
+      <span class="variant-label">Inverted</span>
+      <span class="tag is-primary is-inverted">is-inverted</span>
+      <span class="tag is-info is-inverted">is-inverted</span>
+      <span class="tag is-success is-inverted">is-inverted</span>
+    </div>
+    <div class="variant-row">
+      <span class="variant-label">Light</span>
+      <span class="tag is-primary is-light">is-light</span>
+      <span class="tag is-info is-light">is-light</span>
+      <span class="tag is-success is-light">is-light</span>
+    </div>
+    <div class="variant-row">
+      <span class="variant-label">Outlined</span>
+      <span class="tag is-primary is-outlined">is-outlined</span>
+      <span class="tag is-info is-outlined">is-outlined</span>
+      <span class="tag is-success is-outlined">is-outlined</span>
+    </div>
+  </div>
+
+  <script>
+    // Populate swatch hex values from computed theme — never hardcoded
+    document.querySelectorAll('[data-token]').forEach(el => {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(el.dataset.token).trim();
+      el.textContent = val || '(not set)';
+    });
+  </script>
+</body>
+</html>

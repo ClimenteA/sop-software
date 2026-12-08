@@ -40,7 +40,7 @@ async function uploadImageAndGetUrl(file) {
         body: formData
     });
     const result = await response.json();
-    return result
+    return typeof result === "string" ? result : null
 }
 
 
@@ -161,10 +161,13 @@ function login_data() {
         password: null,
         loading: false,
         invalidcreds: false,
+        errorMessage: null,
         loginUrl: API_URL + '/sop/login',
         redirectUrl: API_URL + '/sop/my-account',
         login: async function () {
             this.loading = true;
+            this.invalidcreds = false;
+            this.errorMessage = null;
             setTimeout(() => {
                 if (this.loading) {
                     this.loading = false;
@@ -184,6 +187,7 @@ function login_data() {
                 location.replace(this.redirectUrl);
             } else {
                 this.invalidcreds = true;
+                this.errorMessage = result.content;
             }
         }
     }
@@ -203,11 +207,15 @@ function register_data(inviteToken, company, email) {
         invalidemailorpass: false,
         invalidpass: false,
         invalidconditii: false,
+        errorMessage: null,
         redirectUrl: API_URL + '/sop/login',
         registerUrl: API_URL + '/sop/register',
         register: async function () {
 
             this.loading = true;
+            this.registeredemail = false;
+            this.invalidemailorpass = false;
+            this.errorMessage = null;
             setTimeout(() => {
                 if (this.loading) {
                     this.loading = false;
@@ -240,6 +248,8 @@ function register_data(inviteToken, company, email) {
             this.invalidemailorpass = result.content == 'Email or password not valid';
             if (result.status == 'success') {
                 location.replace(this.redirectUrl);
+            } else if (!this.registeredemail && !this.invalidemailorpass) {
+                this.errorMessage = result.content;
             }
         }
     }
@@ -249,6 +259,7 @@ function update_account_data() {
     return {
         files: null,
         loading: false,
+        errorMessage: null,
         updateAccountUrl: API_URL + '/sop/update-account',
         redirectUrl: API_URL + '/sop/my-account',
         update: async function () {
@@ -260,13 +271,20 @@ function update_account_data() {
             }, 5000);
 
             let avatarUrl = await uploadImageAndGetUrl(this.files[0]);
-            let data = { avatar: avatarUrl };
-            let result = await make_put_request(this.updateAccountUrl, data);
 
             this.loading = false;
 
+            if (!avatarUrl) {
+                this.errorMessage = 'Please choose a valid image';
+                return
+            }
+
+            let result = await make_put_request(this.updateAccountUrl, { avatar: avatarUrl });
+
             if (result.status == 'success') {
                 location.replace(this.redirectUrl);
+            } else {
+                this.errorMessage = result.content;
             }
 
         }

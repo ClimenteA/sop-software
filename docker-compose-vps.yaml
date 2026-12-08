@@ -1,0 +1,52 @@
+services:
+
+  app:
+    container_name: sop-web
+    # Published by the Release workflow in GitHub Actions.
+    # `make vps-up` passes APP_VERSION read from pyproject.toml.
+    image: ghcr.io/climentea/sop-software:${APP_VERSION:-latest}
+    restart: unless-stopped
+    # Run as your host user so the bind-mounted ./data stays readable/writable
+    # on both sides. Override DOCKER_UID / DOCKER_GID in .env if yours differ.
+    user: "${DOCKER_UID:-1000}:${DOCKER_GID:-1000}"
+    # One mount for all application data: the SQLite database and uploaded
+    # files both live under /home/storage (DATA_PATH = STORAGE_PATH) and are
+    # visible on the host in ./data.
+    volumes:
+      - "./data:/home/storage:rw"
+    env_file:
+      - .env
+    environment:
+      DATA_PATH: /home/storage
+      STORAGE_PATH: /home/storage
+    networks:
+      - web
+
+  proxy:
+    container_name: sop-proxy
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./public:/srv
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    env_file:
+      - .env
+    networks:
+      - web
+    depends_on:
+      - app
+
+
+networks:
+  web:
+    driver: bridge
+
+
+volumes:
+  caddy_data:
+  caddy_config:

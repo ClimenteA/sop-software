@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulma Design System — Buttons</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma/css/bulma.css">
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bulma-white); color: var(--bulma-black); padding: 40px; }
+    .page-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .page-subtitle { font-size: 16px; color: var(--bulma-grey); margin-bottom: 40px; }
+    .section-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bulma-grey-dark); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 32px; }
+    .btn-label { font-size: 13px; color: var(--bulma-grey); margin-bottom: 8px; }
+    .demo-section { margin-bottom: 48px; }
+    .group-demo { display: flex; gap: 32px; flex-wrap: wrap; margin-bottom: 48px; }
+    .group-card { background: var(--bulma-light); padding: 24px; border-radius: 8px; flex: 1; min-width: 300px; }
+    .group-title { font-weight: 600; font-size: 15px; margin-bottom: 16px; }
+  </style>
+</head>
+<body class="is-family-sans-serif">
+  <p class="page-title">Buttons</p>
+  <p class="page-subtitle">Bulma's button component — colors, sizes, states, and grouping patterns.</p>
+
+  <div class="demo-section">
+    <p class="section-title">Color Modifiers</p>
+    <p class="btn-label">.button.is-{color}</p>
+    <div class="btn-row">
+      <button class="button is-primary">Primary</button>
+      <button class="button is-link">Link</button>
+      <button class="button is-info">Info</button>
+      <button class="button is-success">Success</button>
+      <button class="button is-warning">Warning</button>
+      <button class="button is-danger">Danger</button>
+      <button class="button">Default</button>
+    </div>
+  </div>
+
+  <div class="demo-section">
+    <p class="section-title">Sizes</p>
+    <p class="btn-label">.is-small / .is-normal / .is-medium / .is-large</p>
+    <div class="btn-row">
+      <button class="button is-primary is-small">Small</button>
+      <button class="button is-primary">Normal</button>
+      <button class="button is-primary is-medium">Medium</button>
+      <button class="button is-primary is-large">Large</button>
+    </div>
+  </div>
+
+  <div class="demo-section">
+    <p class="section-title">States</p>
+    <div class="btn-row">
+      <button class="button is-primary is-outlined">Outlined</button>
+      <button class="button is-primary is-inverted">Inverted</button>
+      <button class="button is-primary is-rounded">Rounded</button>
+      <button class="button is-primary" disabled>Disabled</button>
+      <button class="button is-primary is-loading">Loading</button>
+    </div>
+  </div>
+
+  <div class="demo-section">
+    <p class="section-title">Light Variants</p>
+    <div class="btn-row">
+      <button class="button is-primary is-light">Primary Light</button>
+      <button class="button is-info is-light">Info Light</button>
+      <button class="button is-success is-light">Success Light</button>
+      <button class="button is-warning is-light">Warning Light</button>
+      <button class="button is-danger is-light">Danger Light</button>
+    </div>
+  </div>
+
+  <div class="group-demo">
+    <div class="group-card">
+      <p class="group-title">Field Addons (Grouped)</p>
+      <div class="field has-addons">
+        <p class="control"><button class="button is-primary">Left</button></p>
+        <p class="control"><button class="button is-primary">Center</button></p>
+        <p class="control"><button class="button is-primary">Right</button></p>
+      </div>
+    </div>
+    <div class="group-card">
+      <p class="group-title">Outlined Group</p>
+      <div class="field has-addons">
+        <p class="control"><button class="button is-info is-outlined">One</button></p>
+        <p class="control"><button class="button is-info is-outlined">Two</button></p>
+        <p class="control"><button class="button is-info is-outlined">Three</button></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="group-demo">
+    <div class="group-card">
+      <p class="group-title">With Icons</p>
+      <div class="btn-row">
+        <button class="button is-primary">
+          <span class="icon is-small"><i class="fas fa-check"></i></span>
+          <span>Save</span>
+        </button>
+        <button class="button is-danger">
+          <span class="icon is-small"><i class="fas fa-trash"></i></span>
+          <span>Delete</span>
+        </button>
+        <button class="button is-info">
+          <span>Download</span>
+          <span class="icon is-small"><i class="fas fa-download"></i></span>
+        </button>
+      </div>
+    </div>
+    <div class="group-card">
+      <p class="group-title">Button List (Vertical)</p>
+      <div class="buttons">
+        <button class="button is-primary is-fullwidth">Full Width Primary</button>
+        <button class="button is-link is-fullwidth">Full Width Link</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

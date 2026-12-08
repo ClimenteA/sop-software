@@ -2,110 +2,118 @@
 
 {% block main %}
 
-<div x-data="register_data(
-    {% if invite_token %}
-    '{{ invite_token }}',
-    '{{ company }}',
-    '{{ email }}'
-    {% endif %}
-)" class="mt-6">
+<section class="section py-5">
+    <div class="container is-max-desktop">
 
-    <form id="register"
-        class="small-form box p-6 is-flex is-flex-direction-column is-justify-content-center has-background-light"
-        @submit.prevent="register">
+        <div x-data='register_data(
+            {{ invite_token | tojson }},
+            {{ company | tojson }},
+            {{ email | tojson }}
+        )' class="box p-0 overflow-hidden">
+            <div class="columns is-gapless">
 
-        {% if demo_account %}
+                <div class="column is-half-desktop">
+                    <div class="auth-panel">
 
-        <p class="has-text-danger mb-6">
-            This will be a DEMO account.
-            <br>
-            Data will be deleted at random times.
-            <br>
-            <a href="/sop/contact">
-                Contact us
-                <span class="has-text-dark">
-                    if you consider implementing this in your company.
-                </span>
-            </a>
-        </p>
+                    <div class="mb-5">
+                        <h1 class="title is-3 mb-1">Create your account</h1>
+                        <p class="text-muted">Set up a workspace for your team's procedures.</p>
+                    </div>
 
-        {% endif %}
+                    {% if demo_account %}
+                    <div class="notification is-warning is-light">
+                        This will be a <strong>DEMO account</strong>. Data will be deleted at random times.
+                        <a href="/sop/contact">Contact us</a> if you consider implementing this in your company.
+                    </div>
+                    {% endif %}
 
-        <h1 class="title is-4 has-text-grey mb-6">Register</h1>
+                    <form id="register" @submit.prevent="register">
 
-        <div class="field">
-            <label class="label">Name</label>
-            <div class="control">
-                <input x-model="name" name="name" class="input is-large is-responsive" type="text"
-                    placeholder="John Doe" required>
+                        <div class="field">
+                            <label class="label" for="register-name">Name</label>
+                            <div class="control">
+                                <input id="register-name" x-model="name" name="name" class="input is-medium"
+                                    type="text" placeholder="John Doe" autocomplete="name" required>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="register-company">Company</label>
+                            <div class="control">
+                                <input id="register-company" x-model="company" name="company" class="input is-medium"
+                                    type="text" placeholder="johndoe llc" autocomplete="organization"
+                                    {% if invite_token %} disabled {% else %} required {% endif %}>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="register-email">Email</label>
+                            <div class="control">
+                                <input id="register-email" x-model="email" name="email" class="input is-medium"
+                                    type="email" placeholder="john@company.com" autocomplete="email"
+                                    {% if invite_token %} disabled {% else %} required {% endif %}>
+                            </div>
+                            <p x-cloak x-show="registeredemail" class="help is-danger">Email already registered</p>
+                            <p x-cloak x-show="invalidemailorpass" class="help is-danger">Invalid email or password</p>
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="register-password">Password</label>
+                            <div class="control">
+                                <input id="register-password" x-model="password" name="password" class="input is-medium"
+                                    type="password" placeholder="At least 6 characters" autocomplete="new-password"
+                                    required>
+                            </div>
+                            <p x-cloak x-show="invalidpass" class="help is-danger">Passwords are not the same</p>
+                            <p x-cloak x-show="invalidemailorpass" class="help is-danger">Invalid email or password</p>
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="register-confirm">Confirm password</label>
+                            <div class="control">
+                                <input id="register-confirm" x-model="confirmpassword" name="confirmpassword"
+                                    class="input is-medium" type="password" placeholder="Repeat your password"
+                                    autocomplete="new-password" required>
+                            </div>
+                            <p x-cloak x-show="invalidpass" class="help is-danger">Passwords are not the same</p>
+                            <p x-cloak x-show="invalidemailorpass" class="help is-danger">Invalid email or password</p>
+                        </div>
+
+                        <div class="field mt-5">
+                            <div class="control">
+                                <label class="checkbox">
+                                    <input x-model="conditiiacceptate" name="conditiiacceptate" type="checkbox">
+                                    I agree with the <a href="/sop/toc">terms and conditions</a>
+                                </label>
+                            </div>
+                            <p x-cloak x-show="invalidconditii" class="help is-danger">Terms and conditions are not
+                                accepted</p>
+                        </div>
+
+                        <button type="submit" x-bind:class="loading ? 'is-loading' : ''"
+                            class="button is-primary is-medium is-fullwidth mt-4">
+                            Register
+                        </button>
+
+                        <p x-cloak x-show="errorMessage" x-text="errorMessage" class="help is-danger mt-2"></p>
+
+                        <p class="has-text-centered is-size-7 mt-5 mb-0">
+                            Already have an account?
+                            <a href="/sop/login">Log in</a>
+                        </p>
+
+                    </form>
+
+                    </div>
+                </div>
+
+                <div class="column is-half-desktop is-hidden-touch p-0 auth-art auth-art-register" role="img"
+                    aria-label="Someone writing procedure notes by hand"></div>
+
             </div>
         </div>
 
-        <div class="field">
-            <label class="label">Company</label>
-            <div class="control">
-                <input x-model="company" name="company" class="input is-large is-responsive" type="text"
-                    placeholder="johndoe llc" {% if invite_token %} disabled {% else %} required {% endif %}>
-            </div>
-        </div>
-
-        <div class="field mt-4">
-            <label class="label">Email</label>
-            <div class="control">
-                <input x-model="email" name="email" class="input is-large is-responsive" type="email"
-                    placeholder="john@company.com" {% if invite_token %} disabled {% else %} required {% endif %}>
-            </div>
-            <p x-cloak x-show="registeredemail" class="help is-danger">Email already registered</p>
-            <p x-cloak x-show="invalidemailorpass" class="help is-danger">
-                Invalid email or password
-            </p>
-        </div>
-
-        <div class="field">
-            <label class="label">Password</label>
-            <div class="control">
-                <input x-model="password" name="password" class="input is-large is-responsive" type="password"
-                    placeholder="******" required>
-            </div>
-            <p x-cloak x-show="invalidpass" class="help is-danger">Passwords are not the same</p>
-            <p x-cloak x-show="invalidemailorpass" class="help is-danger">
-                Invalid email or password
-            </p>
-        </div>
-
-        <div class="field">
-            <label class="label">Confirm password</label>
-            <div class="control">
-                <input x-model="confirmpassword" name="confirmpassword" class="input is-large is-responsive"
-                    type="password" placeholder="******" required>
-            </div>
-            <p x-cloak x-show="invalidpass" class="help is-danger">Passwords are not the same</p>
-            <p x-cloak x-show="invalidemailorpass" class="help is-danger">
-                Invalid email or password
-            </p>
-        </div>
-
-
-        <div class="field">
-            <div class="control">
-                <label class="checkbox">
-                    <input x-model="conditiiacceptate" name="conditiiacceptate" type="checkbox">
-                    I agree with the <a href="/sop/toc">terms and conditions</a>
-                </label>
-            </div>
-            <p x-cloak x-show="invalidconditii" class="help is-danger">Terms and conditions are not accepted</p>
-        </div>
-
-        <button type="submit" x-bind:class="loading ? 'is-loading' : ''" class="button is-link  mt-4">
-            Register
-        </button>
-
-        <a class="mt-4 is-align-self-flex-end" href="/sop/login">I already have an account</a>
-
-    </form>
-
-</div>
-
-
+    </div>
+</section>
 
 {% endblock main %}

@@ -4,115 +4,131 @@
 
 {% block main %}
 
-<form class="is-flex is-justify-content-center is-align-items-self-end my-6" method="GET">
-    <div>
-        <label for="search" class="is-size-5 has-text-grey">
-            Search for SOP's...
-            <input id="search" name="search" class="input is-link is-medium" type="text"
-                placeholder="Title, department, other keywords..." {% if search %} value="{{search}}" {% endif %}
-                autofocus autocomplete="off" list="title-list">
-        </label>
+<section class="section band">
+    <div class="container">
 
-        <datalist id="title-list">
-            {% for title in all_titles %}
-            <option value="{{ title }}">
+        <div class="columns is-vcentered">
+            <div class="column">
+                <h1 class="title is-2 mb-2">Standard operating procedures</h1>
+                <p class="subtitle is-6 text-muted mb-0">
+                    The team's playbook: find a procedure fast, or write the next one.
+                </p>
+            </div>
+        </div>
+
+        <form class="mt-5" method="GET" role="search">
+            <div class="field has-addons mb-0">
+                <div class="control is-expanded has-icons-left">
+                    <label class="is-sr-only" for="search">Search SOPs</label>
+                    <input id="search" name="search" class="input is-medium" type="text"
+                        placeholder="Search by title, department or keyword..." {% if search %} value="{{search}}" {% endif %}
+                        autofocus autocomplete="off" list="title-list">
+                    <span class="icon is-left">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            viewBox="0 0 16 16" aria-hidden="true">
+                            <path
+                                d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
+                        </svg>
+                    </span>
+                </div>
+
+                <datalist id="title-list">
+                    {% for title in all_titles %}
+                    <option value="{{ title }}">
+                        {% endfor %}
+                </datalist>
+
+                {% if selected_topic %}
+                <input type="hidden" name="topic" value="{{ selected_topic }}">
+                {% endif %}
+
+                <div class="control">
+                    <button class="button is-primary is-medium" type="submit">
+                        <span class="icon is-small">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                viewBox="0 0 16 16" aria-hidden="true">
+                                <path
+                                    d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
+                            </svg>
+                        </span>
+                        <span class="ml-1 is-hidden-mobile">Search</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        {% if topics %}
+        <div class="is-flex is-align-items-center is-flex-wrap-wrap mt-4" style="gap: 0.75rem;">
+            <span class="is-size-7 has-text-weight-semibold text-muted">Filter by topic</span>
+            <div class="tags mb-0">
+                {% if selected_topic %}
+                <a class="tag is-medium is-warning is-light" href="/sop/sops">
+                    Clear
+                </a>
+                {% endif %}
+                {% for topic in topics %}
+                <a class="tag is-medium {% if selected_topic == topic %}is-primary{% endif %}"
+                    href="?topic={{ topic | urlencode }}{% if search %}&search={{ search | urlencode }}{% endif %}">
+                    {{ topic }}
+                </a>
                 {% endfor %}
-        </datalist>
-
-        {% if selected_topic %}
-        <input type="hidden" name="topic" value="{{ selected_topic }}">
+            </div>
+        </div>
         {% endif %}
 
     </div>
-    <button class="button is-link is-medium ml-2">
-        <span class="mr-1 is-hidden-mobile">Search</span>
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-            <path
-                d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
-        </svg>
-    </button>
-</form>
+</section>
 
 
-{% if topics %}
+<section class="section">
+    <div class="container">
 
-<p class="help has-text-grey mb-4">Filter by tags:</p>
+        {% if not sops %}
+        <div class="box has-text-centered py-6">
+            {% if search or selected_topic %}
+            <p class="title is-5 mb-2">No results for this query...</p>
+            <p class="text-muted mb-5">Try another keyword, or clear the topic filter.</p>
+            <a class="button is-primary is-light" href="/sop/sops">Clear search</a>
+            {% else %}
+            <p class="title is-5 mb-2">No procedures yet</p>
+            <p class="text-muted mb-5">
+                {% if logged %}Write the first SOP and it will show up here.
+                {% else %}Log in to read the team's procedures, or write the first one.{% endif %}
+            </p>
+            {% if not logged %}
+            <a class="button is-primary is-light" href="/sop/login">Log in</a>
+            {% endif %}
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="columns is-multiline">
+            {% for sop in sops %}
+            <div class="column is-half-tablet">
+                {{ sopCardMacro.render(sop) }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
 
-<p class="tags">
-    <span class="tag is-light is-warning">
-        <a href="/sop/sops">
-            Clear
-        </a>
-    </span>
+        {% if sops|length >= 20 %}
+        <nav class="pagination is-centered is-medium mt-6" role="navigation" aria-label="pagination">
+            {% if page > 1 %}
+            <a href="{{ prev_page_url }}" class="pagination-previous">Previous</a>
+            {% else %}
+            <a class="pagination-previous" disabled>Previous</a>
+            {% endif %}
 
-    {% for topic in topics %}
-    {% if selected_topic == topic %}
-    <span class="tag is-light is-primary">
-        <a href="?topic={{ topic }}">
-            {{ topic }}
-        </a>
-    </span>
-    {% else %}
-    <span class="tag is-light">
-        <a href="?topic={{ topic }}">
-            {{ topic }}
-        </a>
-    </span>
-    {% endif %}
-    {% endfor %}
-</p>
+            <a href="{{ next_page_url }}" class="pagination-next">Next page</a>
 
-{% endif %}
-
-
-<section class="section is-flex is-flex-direction-column" style="gap:2rem;">
-
-    {% if not sops %}
-
-    <p class="help has-text-grey is-align-self-center">No results for this query...</p>
-
-    {% endif %}
-
-    {% for sop in sops %}
-
-    {{ sopCardMacro.render(sop) }}
-
-    {% endfor %}
-
-
-    {% if sops|length >= 20 %}
-
-    <div class="buttons is-justify-content-center mt-6">
-
-        <a href="{{ prev_page_url }}" class="button is-medium is-responsive is-light">
-
-            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="svg" viewBox="0 0 16 16">
-                <path fill-rule="evenodd"
-                    d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z" />
-            </svg>
-
-            <span class="ml-2">
-                Previous page
-            </span>
-        </a>
-
-        <a href="{{ next_page_url }}" class="button is-medium is-responsive is-light">
-            <span class="mr-2">
-                Next page
-            </span>
-            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="svg" viewBox="0 0 16 16">
-                <path fill-rule="evenodd"
-                    d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
-            </svg>
-        </a>
+            <ul class="pagination-list">
+                <li>
+                    <a class="pagination-link is-current" aria-current="page" aria-label="Page {{ page }}">{{ page }}</a>
+                </li>
+            </ul>
+        </nav>
+        {% endif %}
 
     </div>
-
-    {% endif %}
-
-
-
-
 </section>
 
 

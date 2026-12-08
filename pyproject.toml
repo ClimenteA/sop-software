@@ -1,0 +1,48 @@
+[project]
+name = "sop-software"
+version = "1.0.0"
+description = "Write, monitor and improve Standard Operating Procedures"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "aiosqlite>=0.21.0",
+    "fastapi>=0.115.0",
+    "greenlet>=3.2.0",
+    "jinja2>=3.1.5",
+    "loguru>=0.7.3",
+    "pillow>=11.0.0",
+    "pwdlib[argon2]>=0.2.1",
+    "pydantic-settings>=2.7.0",
+    "pyjwt>=2.10.0",
+    "python-multipart>=0.0.20",
+    "sqlmodel>=0.0.24",
+    "unidecode>=1.3.8",
+    "uvicorn[standard]>=0.34.0",
+    "wordcloud>=1.9.4",
+]
+
+[dependency-groups]
+dev = [
+    "faker>=40.69.0",
+    "httpx>=0.28.0",
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "pytest-playwright>=0.7.0",
+    "ruff>=0.9.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "e2e: browser tests that need Playwright and a running server",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.uv]
+package = false
