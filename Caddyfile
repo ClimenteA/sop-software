@@ -1,5 +1,5 @@
-sop.softgata.localhost {
-	reverse_proxy app:3000
+sop.localhost {
+	reverse_proxy app:5000
 	redir /sitemap.xml /public/sop/sitemap.xml
 	redir /robots.txt /public/sop/robots.txt
 	redir / /sop/sops
