@@ -1,5 +1,5 @@
 {$SITE_ADDRESS:sop.localhost} {
-	reverse_proxy app:{$PORT:3000}
+	reverse_proxy app:{$PORT:5000}
 	redir /sitemap.xml /public/sop/sitemap.xml
 	redir /robots.txt /public/sop/robots.txt
 	redir / /sop/sops

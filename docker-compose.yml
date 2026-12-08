@@ -15,7 +15,7 @@ services:
     volumes:
       - "./data:/home/storage:rw"
     ports:
-      - "${PORT:-3000}:${PORT:-3000}"
+      - "${PORT:-5000}:${PORT:-5000}"
     env_file:
       - .env
     environment:

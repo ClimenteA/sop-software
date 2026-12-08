@@ -14,19 +14,6 @@
                     The team's playbook: find a procedure fast, or write the next one.
                 </p>
             </div>
-            {% if logged and logged.role in ["admin", "sme"] %}
-            <div class="column is-narrow">
-                <a class="button is-primary" href="/sop/add-sop">
-                    <span class="icon is-small">
-                        <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            viewBox="0 0 16 16" aria-hidden="true">
-                            <path d="M8 2v12M2 8h12" />
-                        </svg>
-                    </span>
-                    <span>New SOP</span>
-                </a>
-            </div>
-            {% endif %}
         </div>
 
         <form class="mt-5" method="GET" role="search">
@@ -108,9 +95,7 @@
                 {% if logged %}Write the first SOP and it will show up here.
                 {% else %}Log in to read the team's procedures, or write the first one.{% endif %}
             </p>
-            {% if logged and logged.role in ["admin", "sme"] %}
-            <a class="button is-primary is-light" href="/sop/add-sop">New SOP</a>
-            {% elif not logged %}
+            {% if not logged %}
             <a class="button is-primary is-light" href="/sop/login">Log in</a>
             {% endif %}
             {% endif %}

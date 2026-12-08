@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     SECRET: str = DEVPASS
     DEBUG: bool = True
     HOST: str = "0.0.0.0"
-    PORT: int = 3000
+    PORT: int = 5000
     WORKERS: int = 1
     ALLOWED_ORIGINS: str = "*"
     LOG_LEVEL: str = "ERROR"
